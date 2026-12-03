@@ -27,3 +27,25 @@ Registro das decisões importantes do projeto: o que foi decidido, quando e por 
 - **IA por último e opcional.** O requisito 6.4 diz que o sistema não pode depender de IA. Um template fixo resolve as mensagens primeiro; a IA entra depois como melhoria.
 
 **Impacto:** nenhuma regra de negócio mudou. Só a ordem das fases (seção 14 do `REQUISITOS_DO_SISTEMA.md`, agora versão 1.1) e o roadmap do `README.md`.
+
+---
+
+## 2026-12-03: Decisões da Fase 1 (Fundação)
+
+**Versões fixas nas dependências.** O `requirements.txt` usa `==` e o frontend tem `package-lock.json`.
+Assim o projeto instala as mesmas versões em qualquer computador e não quebra sozinho quando sai uma versão nova.
+
+**Configurações com pydantic-settings e `SecretStr`.** Os valores vêm do `.env` (fora do Git). Tokens e
+senhas usam `SecretStr`, que aparece como `**********` se for impresso, para não vazar em logs.
+
+**Banco SQLite com caminho completo.** O padrão `./central_de_ofertas.db` criaria arquivos diferentes
+dependendo da pasta de onde o servidor é rodado. O padrão agora é sempre `backend/central_de_ofertas.db`.
+
+**`httpx2` nos testes.** O Starlette (base do FastAPI) declara `httpx` obsoleto para o `TestClient` e pede
+`httpx2`. Conferimos que o pacote é oficial: mantido pela Pydantic, código em `github.com/pydantic/httpx2`.
+
+**Frontend gerado com Vite e Tailwind 4 pelo plugin do Vite.** É o caminho recomendado hoje pelas duas
+ferramentas e exige pouca configuração (uma linha no CSS e um plugin).
+
+**Micro-etapas com um PR cada.** A Fase 1 foi dividida em 7 etapas pequenas para dar tempo de entender
+cada mudança. As etapas 1.4 a 1.6 foram juntas num PR a pedido do Erick, com um commit por etapa.
