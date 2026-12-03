@@ -87,14 +87,16 @@ central-de-ofertas/
 
 | Fase | Nome | Status |
 |---|---|---|
-| 1 | Fundação (estrutura do projeto, configuração, ambiente) | 🟡 Iniciando |
-| 2 | Interface (painel web, pode usar dados fictícios) | ⚪ A fazer |
+| 1 | Fundação (estrutura do projeto, ambiente, SQLite, pedido de acesso à API da Shopee) | 🟡 Iniciando |
+| 2 | Interface do painel e login (pode usar dados fictícios) | ⚪ A fazer |
 | 3 | Banco de dados e regras de negócio | ⚪ A fazer |
-| 4 | Integração com a Shopee | ⚪ A fazer |
-| 5 | Processamento e IA | ⚪ A fazer |
-| 6 | Integração com o Telegram | ⚪ A fazer |
+| 4 | Telegram (publicação real de produtos cadastrados manualmente, mensagem por template, sem IA) | ⚪ A fazer |
+| 5 | Integração com a Shopee | ⚪ A fazer |
+| 6 | Processamento (filtros, duplicatas, qualidade e, por último, IA opcional) | ⚪ A fazer |
 | 7 | Automação (agendamento) | ⚪ A fazer |
 | 8 | Testes e implantação | ⚪ A fazer |
+
+Os motivos dessa ordem estão em [`docs/DECISOES_TECNICAS.md`](docs/DECISOES_TECNICAS.md).
 
 ## Princípios do projeto
 
