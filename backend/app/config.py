@@ -23,8 +23,9 @@ class Settings(BaseSettings):
     # Geral
     app_name: str = "Central de Ofertas"
 
-    # Banco de dados (usado a partir da etapa 1.5)
-    database_url: str = "sqlite:///./central_de_ofertas.db"
+    # Banco de dados. Por padrão, um arquivo SQLite dentro da pasta backend/,
+    # com caminho completo para ser sempre o mesmo arquivo, de qualquer pasta.
+    database_url: str = f"sqlite:///{(RAIZ_DO_PROJETO / 'backend' / 'central_de_ofertas.db').as_posix()}"
 
     # Shopee (preenchidos quando o acesso à API for liberado)
     shopee_app_id: str = ""

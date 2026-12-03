@@ -113,7 +113,9 @@ Uso exclusivo do proprietário. A arquitetura já é pensada para, no futuro, su
 
 ## Como rodar
 
-Por enquanto só existe o backend mínimo. Precisa ter o Python 3.11 ou mais novo instalado.
+### Backend
+
+Precisa ter o Python 3.11 ou mais novo instalado.
 
 ```bash
 cp .env.example .env               # cria seu .env (uma vez só; edite os valores depois)
@@ -126,5 +128,23 @@ uvicorn app.main:app --reload       # sobe o servidor
 
 Depois abra http://127.0.0.1:8000/health no navegador. A resposta deve ser `{"status":"ok"}`.
 Em http://127.0.0.1:8000/docs fica a documentação automática da API.
+
+Para rodar os testes automáticos (dentro da pasta `backend`, com o ambiente virtual ativo):
+
+```bash
+pytest
+```
+
+### Frontend
+
+Precisa ter o Node.js 22 ou mais novo instalado. Em outro terminal:
+
+```bash
+cd frontend
+npm install       # instala as dependências (uma vez, ou quando o package.json mudar)
+npm run dev       # sobe o painel em modo de desenvolvimento
+```
+
+Depois abra http://localhost:5173 no navegador.
 
 O guia completo será escrito no fim da Fase 1.
