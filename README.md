@@ -127,4 +127,10 @@ uvicorn app.main:app --reload       # sobe o servidor
 Depois abra http://127.0.0.1:8000/health no navegador. A resposta deve ser `{"status":"ok"}`.
 Em http://127.0.0.1:8000/docs fica a documentação automática da API.
 
+Para rodar os testes automáticos (dentro da pasta `backend`, com o ambiente virtual ativo):
+
+```bash
+pytest
+```
+
 O guia completo será escrito no fim da Fase 1.
