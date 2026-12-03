@@ -116,6 +116,7 @@ Uso exclusivo do proprietário. A arquitetura já é pensada para, no futuro, su
 Por enquanto só existe o backend mínimo. Precisa ter o Python 3.11 ou mais novo instalado.
 
 ```bash
+cp .env.example .env               # cria seu .env (uma vez só; edite os valores depois)
 cd backend
 python -m venv .venv                # cria o ambiente virtual (uma vez só)
 source .venv/bin/activate           # no Windows: .venv\Scripts\activate
