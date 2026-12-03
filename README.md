@@ -2,7 +2,7 @@
 
 Sistema que descobre ofertas da **Shopee** (pelo programa de afiliados oficial), gera links de afiliado da conta do proprietário, prepara mensagens com ajuda de IA e publica as ofertas aprovadas em um **canal do Telegram**.
 
-> **Status:** em planejamento e desenvolvimento do MVP. **Fase 1 (Fundação) iniciando.**
+> **Status:** desenvolvimento do MVP. **Fase 1 (Fundação) concluída.** Próxima: Fase 2 (interface e login).
 
 ---
 
@@ -87,7 +87,7 @@ central-de-ofertas/
 
 | Fase | Nome | Status |
 |---|---|---|
-| 1 | Fundação (estrutura do projeto, ambiente, SQLite, pedido de acesso à API da Shopee) | 🟡 Iniciando |
+| 1 | Fundação (estrutura do projeto, ambiente, SQLite, pedido de acesso à API da Shopee) | 🟢 Concluída |
 | 2 | Interface do painel e login (pode usar dados fictícios) | ⚪ A fazer |
 | 3 | Banco de dados e regras de negócio | ⚪ A fazer |
 | 4 | Telegram (publicação real de produtos cadastrados manualmente, mensagem por template, sem IA) | ⚪ A fazer |
@@ -113,38 +113,20 @@ Uso exclusivo do proprietário. A arquitetura já é pensada para, no futuro, su
 
 ## Como rodar
 
-### Backend
-
-Precisa ter o Python 3.11 ou mais novo instalado.
+Resumo rápido (o passo a passo completo, com Windows e problemas comuns, está em [`docs/COMO_RODAR.md`](docs/COMO_RODAR.md)):
 
 ```bash
-cp .env.example .env               # cria seu .env (uma vez só; edite os valores depois)
+cp .env.example .env
+
+# Backend (Python 3.11+)
 cd backend
-python -m venv .venv                # cria o ambiente virtual (uma vez só)
-source .venv/bin/activate           # no Windows: .venv\Scripts\activate
-pip install -r requirements.txt     # instala as dependências
-uvicorn app.main:app --reload       # sobe o servidor
-```
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest                              # testes
+uvicorn app.main:app --reload       # http://127.0.0.1:8000/health
 
-Depois abra http://127.0.0.1:8000/health no navegador. A resposta deve ser `{"status":"ok"}`.
-Em http://127.0.0.1:8000/docs fica a documentação automática da API.
-
-Para rodar os testes automáticos (dentro da pasta `backend`, com o ambiente virtual ativo):
-
-```bash
-pytest
-```
-
-### Frontend
-
-Precisa ter o Node.js 22 ou mais novo instalado. Em outro terminal:
-
-```bash
+# Frontend (Node.js 22+), em outro terminal
 cd frontend
-npm install       # instala as dependências (uma vez, ou quando o package.json mudar)
-npm run dev       # sobe o painel em modo de desenvolvimento
+npm install
+npm run dev                         # http://localhost:5173
 ```
-
-Depois abra http://localhost:5173 no navegador.
-
-O guia completo será escrito no fim da Fase 1.
