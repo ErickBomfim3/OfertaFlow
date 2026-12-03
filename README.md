@@ -113,4 +113,17 @@ Uso exclusivo do proprietário. A arquitetura já é pensada para, no futuro, su
 
 ## Como rodar
 
-Ainda não há código para rodar. As instruções de instalação e execução serão adicionadas aqui durante a Fase 1.
+Por enquanto só existe o backend mínimo. Precisa ter o Python 3.11 ou mais novo instalado.
+
+```bash
+cd backend
+python -m venv .venv                # cria o ambiente virtual (uma vez só)
+source .venv/bin/activate           # no Windows: .venv\Scripts\activate
+pip install -r requirements.txt     # instala as dependências
+uvicorn app.main:app --reload       # sobe o servidor
+```
+
+Depois abra http://127.0.0.1:8000/health no navegador. A resposta deve ser `{"status":"ok"}`.
+Em http://127.0.0.1:8000/docs fica a documentação automática da API.
+
+O guia completo será escrito no fim da Fase 1.
