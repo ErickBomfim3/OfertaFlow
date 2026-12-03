@@ -2,6 +2,7 @@
 fastapi==0.165.1
 uvicorn==0.55.0
 pydantic-settings==2.16.4
+sqlalchemy==2.1.9
 
 # Testes
 pytest==9.2.0
