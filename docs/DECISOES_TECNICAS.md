@@ -103,3 +103,16 @@ com HTTPS (Fase 8), ligamos `COOKIE_SOMENTE_HTTPS=true` para o cookie nunca traf
 "rede de segurança" pega todas as rotas `/api` da documentação automática (OpenAPI), chama cada uma sem
 login e falha se alguma não responder 401. Assim, esquecer a proteção numa rota nova quebra os testes
 em vez de deixar o painel aberto. Só `/api/auth/login`, `/logout`, `/me` e `/health` ficam públicas.
+
+**Telas seguem o desenho do Erick no Figma.** O arquivo tem 25 quadros (todas as páginas, login e componentes).
+As cores, a fonte e as medidas vêm de lá. As cores viraram "tokens" do Tailwind em `frontend/src/index.css`
+(`bg-cartao`, `text-texto-sec` etc.), para trocar num lugar só se o desenho mudar. O desenho usa o nome
+**OfertaFlow** para o produto; o painel segue esse nome (o repositório continua `central-de-ofertas`).
+
+**Ícones `lucide-react` 1.76.0 e fonte `@fontsource-variable/inter` 5.3.0.** São os que o desenho usa (Lucide e Inter).
+Ambos oficiais: `github.com/lucide-icons/lucide` e `github.com/fontsource/font-files`. A fonte fica dentro do
+projeto (Fontsource) em vez de vir do Google Fonts, para o painel não depender de um site externo. Escolhemos uma
+versão do Lucide com algumas semanas de publicada, não a do dia, por segurança.
+
+**Layout com rota "pai".** O `<Layout />` (barra lateral + `<Outlet />`) envolve todas as páginas do painel no
+`App.tsx`. A rota `/login` fica de fora, porque a tela de login não tem barra lateral.

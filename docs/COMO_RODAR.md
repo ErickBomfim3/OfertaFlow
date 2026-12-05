@@ -130,7 +130,7 @@ npm install        # na primeira vez e sempre que o package.json mudar
 npm run dev
 ```
 
-Abra http://localhost:5173. Deve aparecer o título "Dashboard" e a frase "Página em construção".
+Abra http://localhost:5173. Deve aparecer o painel escuro com a barra lateral do OfertaFlow e o título "Dashboard".
 Cada página tem seu endereço: experimente http://localhost:5173/pendentes ou http://localhost:5173/configuracoes.
 
 Outros comandos úteis:

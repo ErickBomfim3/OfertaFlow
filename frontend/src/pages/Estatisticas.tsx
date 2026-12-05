@@ -1,11 +1,12 @@
-// Página "Estatísticas". Por enquanto só mostra o título: o conteúdo vem depois
-// que as telas forem desenhadas.
+import CabecalhoDaPagina from '../components/CabecalhoDaPagina'
+
+// Página "Estatísticas". O conteúdo entra numa próxima etapa.
 function Estatisticas() {
   return (
-    <section className="p-8">
-      <h1 className="text-2xl font-bold text-slate-800">Estatísticas</h1>
-      <p className="mt-2 text-slate-500">Página em construção.</p>
-    </section>
+    <CabecalhoDaPagina
+      titulo="Estatísticas"
+      descricao="Acompanhe o desempenho da operação: ofertas encontradas, decisões de aprovação e publicações concluídas no Telegram."
+    />
   )
 }
 
