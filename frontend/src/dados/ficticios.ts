@@ -179,3 +179,53 @@ export const recusados: Recusado[] = [
   { id: 31833, idShopee: '2366253', nome: 'TV box 4K com controle', categoria: 'Eletrônicos', precoOriginal: 289.9, precoAtual: 199.9, descontoPercentual: 31, recusadoEm: '2026-12-04T17:25:00', motivo: 'Produto duplicado', linkShopee: 'shopee.com.br/product/41057/2366253' },
   { id: 31820, idShopee: '2362704', nome: 'Mousepad gamer XL', categoria: 'Informática', precoOriginal: 69.9, precoAtual: 49.9, descontoPercentual: 29, recusadoEm: '2026-12-04T15:03:00', motivo: 'Preço acima do histórico', linkShopee: 'shopee.com.br/product/41057/2362704' },
 ]
+
+// ---------- Estatísticas (últimos 30 dias) ----------
+// Os totais e os valores que aparecem no desenho batem com estes dados:
+// encontrados somam 1.140, publicados 861, aprovados 880 e recusados 236.
+// As porcentagens e os destaques da página são calculados a partir daqui.
+
+export const estatisticas = {
+  encontrados: 1140,
+  variacaoDeEncontrados: 6.2,
+  aprovados: 880,
+  recusados: 236,
+  aguardandoAnalise: 24,
+  publicados: 861,
+  falhas: 3,
+  aguardandoPublicacao: 16,
+  variacaoDaTaxaDeAprovacao: 2.4,
+  variacaoDaTaxaDeSucesso: 0.3,
+}
+
+export type PontoPorIntervalo = { intervalo: string; encontrados: number; publicados: number; aprovados: number; recusados: number }
+
+export const evolucaoEm30Dias: PontoPorIntervalo[] = [
+  { intervalo: '06–10/11', encontrados: 172, publicados: 128, aprovados: 132, recusados: 36 },
+  { intervalo: '11–15/11', encontrados: 185, publicados: 140, aprovados: 141, recusados: 38 },
+  { intervalo: '16–20/11', encontrados: 205, publicados: 152, aprovados: 151, recusados: 42 },
+  { intervalo: '21–25/11', encontrados: 190, publicados: 145, aprovados: 158, recusados: 44 },
+  { intervalo: '26–30/11', encontrados: 190, publicados: 146, aprovados: 147, recusados: 38 },
+  { intervalo: '01–05/12', encontrados: 198, publicados: 150, aprovados: 151, recusados: 38 },
+]
+
+export const motivosDeRecusaEm30Dias: { motivo: MotivoDeRecusa; quantidade: number }[] = [
+  { motivo: 'Desconto pouco atrativo', quantidade: 90 },
+  { motivo: 'Preço acima do histórico', quantidade: 64 },
+  { motivo: 'Vendedor com baixa avaliação', quantidade: 45 },
+  { motivo: 'Fora do público do canal', quantidade: 23 },
+  { motivo: 'Produto duplicado', quantidade: 14 },
+]
+
+export const FAIXAS_DE_HORARIO = ['08–10h', '10–12h', '12–14h', '14–16h', '16–18h', '18–20h', '20–22h', '22–24h']
+
+// Publicações por dia da semana e faixa de horário (uma coluna por faixa acima).
+export const publicacoesPorHorario: { dia: string; nomeCompleto: string; valores: number[] }[] = [
+  { dia: 'Seg', nomeCompleto: 'Segunda-feira', valores: [8, 13, 20, 15, 14, 25, 22, 11] },
+  { dia: 'Ter', nomeCompleto: 'Terça-feira', valores: [8, 12, 19, 15, 13, 24, 21, 11] },
+  { dia: 'Qua', nomeCompleto: 'Quarta-feira', valores: [8, 13, 20, 15, 14, 25, 22, 11] },
+  { dia: 'Qui', nomeCompleto: 'Quinta-feira', valores: [10, 14, 22, 18, 16, 26, 26, 13] },
+  { dia: 'Sex', nomeCompleto: 'Sexta-feira', valores: [9, 14, 22, 17, 15, 28, 25, 12] },
+  { dia: 'Sáb', nomeCompleto: 'Sábado', valores: [7, 10, 16, 12, 11, 20, 18, 9] },
+  { dia: 'Dom', nomeCompleto: 'Domingo', valores: [6, 9, 14, 11, 10, 18, 16, 8] },
+]
