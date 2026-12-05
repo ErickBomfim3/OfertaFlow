@@ -115,12 +115,12 @@ Sem o `ADMIN_EMAIL` ou o `ADMIN_PASSWORD_HASH`, ninguém consegue entrar no pain
 Com o servidor rodando, abra http://127.0.0.1:8000/docs e use as rotas do grupo **login**:
 
 1. `GET /api/auth/me` → `{"logado": false}`.
-2. `POST /api/auth/login` com `{"email": "seu e-mail", "senha": "sua senha", "manter_conectado": false}` → `{"logado": true}`. O navegador guarda o cookie
+2. `POST /api/auth/login` com `{"email": "seu ADMIN_EMAIL", "senha": "sua senha", "manter_conectado": false}` → `{"logado": true}`. O navegador guarda o cookie
    `sessao_painel`.
 3. `GET /api/auth/me` de novo → `{"logado": true}`.
 4. `POST /api/auth/logout` → `{"logado": false}`.
 
-Errar a senha 5 vezes em 15 minutos bloqueia o login por um tempo (resposta 429). Reiniciar o servidor zera
+Errar o e-mail ou a senha 5 vezes em 15 minutos bloqueia o login por um tempo (resposta 429). Reiniciar o servidor zera
 a contagem.
 
 ## 5. Frontend (React)
@@ -140,6 +140,20 @@ Abra http://localhost:5173. Aparece a tela de login: entre com o `ADMIN_EMAIL` e
 login vem o Dashboard, com a barra lateral do OfertaFlow. Para sair, use o ícone ao lado de "Administrador".
 Se o backend não estiver rodando, a tela de login avisa que não conseguiu falar com o servidor.
 Cada página tem seu endereço: experimente http://localhost:5173/pendentes ou http://localhost:5173/configuracoes.
+
+**O que dá para ver em cada página** (todas com dados fictícios até a Fase 3):
+
+| Página | Endereço | O que testar |
+|---|---|---|
+| Dashboard | `/` | Indicadores, aprovação rápida, gráfico da semana, integrações e atividades |
+| Produtos pendentes | `/pendentes` | Busca, filtro por categoria, ordenação e seleção em lote |
+| Enviados | `/enviados` | Filtros (período, categoria, status), ordenação e o painel "Detalhes" (publicado e com falha) |
+| Recusados | `/recusados` | Filtros (período, categoria, motivo) e o painel "Detalhes" com o motivo da recusa |
+| Estatísticas | `/estatisticas` | Taxas, gráficos de linhas, barras e rosca, e o mapa de calor por horário |
+| Configurações | `/configuracoes` | As 5 abas (`?secao=shopee`, `telegram`, `monitoramento`, `aprovacao`, `conta`) e o aviso de alterações não salvas |
+
+Botões que dependem de fases futuras (aprovar, recusar, salvar, testar integração...) aparecem desativados. Passe
+o mouse por cima para ver em qual fase eles chegam.
 
 Outros comandos úteis:
 

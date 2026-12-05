@@ -2,7 +2,7 @@
 
 Sistema que descobre ofertas da **Shopee** (pelo programa de afiliados oficial), gera links de afiliado da conta do proprietário, prepara mensagens com ajuda de IA e publica as ofertas aprovadas em um **canal do Telegram**.
 
-> **Status:** desenvolvimento do MVP. **Fase 1 (Fundação) concluída.** Próxima: Fase 2 (interface e login).
+> **Status:** desenvolvimento do MVP. **Fase 1 (Fundação) concluída.** Fase 2 (interface e login): todas as telas prontas, com dados fictícios, em revisão. Próxima: Fase 3 (banco de dados e regras).
 
 ---
 
@@ -32,7 +32,7 @@ Coleta de ofertas (Shopee)
 
 ## Painel web
 
-Painel privado, com login e menu lateral fixo:
+Painel privado (nome no desenho: **OfertaFlow**), com login por e-mail e senha e menu lateral fixo. Até a Fase 3 as telas usam dados fictícios, sempre com a faixa "Dados fictícios" no topo:
 
 | Tela | O que faz |
 |---|---|
@@ -88,7 +88,7 @@ central-de-ofertas/
 | Fase | Nome | Status |
 |---|---|---|
 | 1 | Fundação (estrutura do projeto, ambiente, SQLite, pedido de acesso à API da Shopee) | 🟢 Concluída |
-| 2 | Interface do painel e login (pode usar dados fictícios) | ⚪ A fazer |
+| 2 | Interface do painel e login (com dados fictícios) | 🟡 Em revisão |
 | 3 | Banco de dados e regras de negócio | ⚪ A fazer |
 | 4 | Telegram (publicação real de produtos cadastrados manualmente, mensagem por template, sem IA) | ⚪ A fazer |
 | 5 | Integração com a Shopee | ⚪ A fazer |
