@@ -2,7 +2,7 @@
 
 Sistema que descobre ofertas da **Shopee** (pelo programa de afiliados oficial), gera links de afiliado da conta do proprietário, prepara mensagens com ajuda de IA e publica as ofertas aprovadas em um **canal do Telegram**.
 
-> **Status:** desenvolvimento do MVP. **Fase 1 (Fundação) concluída.** Fase 2 (interface e login): todas as telas prontas, com dados fictícios, em revisão. Próxima: Fase 3 (banco de dados e regras).
+> **Status:** desenvolvimento do MVP. **Fase 1 (Fundação) concluída.** **Fase 2 (interface e login) concluída**, com dados fictícios. Próxima: Fase 3 (banco de dados e regras).
 
 ---
 
@@ -88,7 +88,7 @@ central-de-ofertas/
 | Fase | Nome | Status |
 |---|---|---|
 | 1 | Fundação (estrutura do projeto, ambiente, SQLite, pedido de acesso à API da Shopee) | 🟢 Concluída |
-| 2 | Interface do painel e login (com dados fictícios) | 🟡 Em revisão |
+| 2 | Interface do painel e login (com dados fictícios) | 🟢 Concluída |
 | 3 | Banco de dados e regras de negócio | ⚪ A fazer |
 | 4 | Telegram (publicação real de produtos cadastrados manualmente, mensagem por template, sem IA) | ⚪ A fazer |
 | 5 | Integração com a Shopee | ⚪ A fazer |
@@ -97,6 +97,19 @@ central-de-ofertas/
 | 8 | Testes e implantação | ⚪ A fazer |
 
 Os motivos dessa ordem estão em [`docs/DECISOES_TECNICAS.md`](docs/DECISOES_TECNICAS.md).
+
+### Planos futuros (depois do MVP)
+
+Ideias registradas para **depois** que as 8 fases estiverem prontas. Nada disso faz parte do MVP:
+
+| Plano | O que é | Status |
+|---|---|---|
+| WhatsApp | Enviar as ofertas aprovadas também para o WhatsApp, além do Telegram | 💡 Ideia, a pesquisar |
+| Mercado Livre | Ofertas e links de afiliado do Mercado Livre | 💡 Ideia, a pesquisar |
+| Amazon | Ofertas e links de afiliado da Amazon | 💡 Ideia, a pesquisar |
+| AliExpress | Ofertas e links de afiliado do AliExpress | 💡 Ideia, a pesquisar |
+
+As mesmas regras valem para tudo: aprovação manual no painel, só programas de afiliados e integrações oficiais, e nada de dados inventados. O que precisa ser pesquisado em cada caso está em [`REQUISITOS_DO_SISTEMA.md`](REQUISITOS_DO_SISTEMA.md) (seção 14, "Depois do MVP: planos futuros").
 
 ## Princípios do projeto
 
@@ -109,7 +122,7 @@ Os motivos dessa ordem estão em [`docs/DECISOES_TECNICAS.md`](docs/DECISOES_TEC
 
 ## Escopo do MVP
 
-Uso exclusivo do proprietário. A arquitetura já é pensada para, no futuro, suportar outras lojas, outros canais e vários usuários, mas isso **não** faz parte do MVP.
+Uso exclusivo do proprietário. A arquitetura já é pensada para, no futuro, suportar outras lojas (como Mercado Livre, Amazon e AliExpress), outros canais (como o WhatsApp) e vários usuários, mas isso **não** faz parte do MVP. Veja [Planos futuros](#planos-futuros-depois-do-mvp).
 
 ## Como rodar
 
