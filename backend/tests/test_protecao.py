@@ -9,7 +9,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from app.api import auth
 from app.auth.dependencias import exigir_login
 from app.main import app
-from tests.conftest import SENHA_DE_TESTE
+from tests.conftest import EMAIL_DE_TESTE, SENHA_DE_TESTE
 
 # Rotas que precisam funcionar sem login: entrar, sair, "estou logado?" e /health.
 ROTAS_PUBLICAS = {"/api/auth/login", "/api/auth/logout", "/api/auth/me"}
@@ -43,7 +43,7 @@ def test_rota_protegida_recusa_quem_nao_esta_logado():
 
 def test_rota_protegida_aceita_quem_esta_logado():
     client = TestClient(criar_app_de_teste())
-    client.post("/api/auth/login", json={"senha": SENHA_DE_TESTE})
+    client.post("/api/auth/login", json={"email": EMAIL_DE_TESTE, "senha": SENHA_DE_TESTE})
 
     resposta = client.get("/api/exemplo-protegido")
 
@@ -52,7 +52,7 @@ def test_rota_protegida_aceita_quem_esta_logado():
 
 def test_rota_protegida_volta_a_recusar_depois_do_logout():
     client = TestClient(criar_app_de_teste())
-    client.post("/api/auth/login", json={"senha": SENHA_DE_TESTE})
+    client.post("/api/auth/login", json={"email": EMAIL_DE_TESTE, "senha": SENHA_DE_TESTE})
     client.post("/api/auth/logout")
 
     assert client.get("/api/exemplo-protegido").status_code == 401
