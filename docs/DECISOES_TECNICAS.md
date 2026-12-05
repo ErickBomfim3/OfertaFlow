@@ -131,3 +131,14 @@ precisarem de gráficos mais complexos, reavaliamos.
 
 **Botões de aprovar e recusar desativados até a Fase 3.** Eles aparecem como no desenho, mas com `disabled` e a
 dica "Disponível na Fase 3", para ninguém achar que uma oferta foi aprovada de verdade.
+
+**Proxy `/api` do Vite.** No desenvolvimento, o Vite (porta 5173) repassa `/api` para o FastAPI (porta 8000). Para o
+navegador, é tudo o mesmo site, então o cookie de login funciona sem configurar CORS.
+
+**`RotaProtegida` no frontend.** Antes de mostrar o painel, o frontend pergunta ao backend (`/api/auth/me`) se há
+login; sem login, manda para `/login`. Isso é só conforto: a proteção real é o backend recusar as rotas `/api` sem
+sessão (`exigir_login`).
+
+**Partes do desenho de login deixadas de fora:** os links "Termos de uso", "Privacidade" e "Fale com o suporte"
+(ainda não existem essas páginas) e o e-mail de exemplo no campo. "Esqueceu sua senha?" mostra como gerar uma senha
+nova com o script, já que só existe um usuário e não há envio de e-mail.
