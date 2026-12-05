@@ -31,7 +31,7 @@ frontend/                   # React + TypeScript + Tailwind (Vite)
   src/
     App.tsx                 # lista de rotas (React Router)
     index.css               # cores e fonte do desenho (tokens do Tailwind)
-    components/             # Layout (barra lateral) e pedaços reutilizáveis
+    components/             # Layout (barra lateral), Cartao, SeloDeStatus e outros pedaços reutilizáveis
     pages/                  # uma página por rota
     dados/ficticios.ts      # dados de exemplo (até a Fase 3), sempre com o aviso na tela
     utils/formatar.ts       # formatação de preços e números (pt-BR)

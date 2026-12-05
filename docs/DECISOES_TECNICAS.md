@@ -124,3 +124,10 @@ claramente marcado e fica num lugar só, fácil de apagar quando os dados reais 
 
 **Formatação brasileira com `Intl`.** Preços e números usam `Intl.NumberFormat('pt-BR')`, que já vem no navegador
 (R$ 89,90 e 1.284). Sem biblioteca nova.
+
+**Gráfico do Dashboard em SVG, sem biblioteca.** São duas linhas e uma área, desenhadas com `<polyline>` e
+`<polygon>`. Uma biblioteca de gráficos seria uma dependência grande para pouco uso agora. Se as Estatísticas
+precisarem de gráficos mais complexos, reavaliamos.
+
+**Botões de aprovar e recusar desativados até a Fase 3.** Eles aparecem como no desenho, mas com `disabled` e a
+dica "Disponível na Fase 3", para ninguém achar que uma oferta foi aprovada de verdade.
