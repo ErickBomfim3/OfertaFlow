@@ -9,6 +9,7 @@ const CORES_DO_ICONE = {
   amarelo: 'bg-[#3a2f20] text-atencao',
   verde: 'bg-sucesso-fundo text-sucesso',
   vermelho: 'bg-erro-fundo text-erro',
+  roxo: 'bg-[#2a2550] text-[#a78bfa]',
 }
 
 type PropsDoIndicador = {

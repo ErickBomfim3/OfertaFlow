@@ -31,3 +31,10 @@ export function formatarData(iso: string): string {
 export function formatarHora(iso: string): string {
   return hora.format(new Date(iso))
 }
+
+const percentual = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+
+/** 78.86 → "78,9%" (uma casa decimal) */
+export function formatarPercentual(valor: number): string {
+  return `${percentual.format(valor)}%`
+}

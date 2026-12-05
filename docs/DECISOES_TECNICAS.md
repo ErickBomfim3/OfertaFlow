@@ -173,6 +173,21 @@ Em vez de copiar o código, ele foi para `components/Filtros.tsx` (busca, grupo 
 `components/PainelLateral.tsx` (painel, caixa de preço, linha de informação e botão desativado),
 `components/BotaoDetalhes.tsx` e `utils/periodo.ts` (filtro Hoje/7/30/90 dias). Cada página monta só o que é dela.
 
+**Estatísticas com gráficos em SVG próprios, ainda sem biblioteca.** Linhas, barras agrupadas, rosca e mapa de calor
+ficam em `components/graficos/`, cada um num arquivo curto e comentado. Avaliamos uma biblioteca de gráficos, mas os
+quatro tipos do desenho são simples de desenhar e uma biblioteca traria muito código (e uma dependência) para pouco
+uso. Se aparecerem gráficos interativos (zoom, dica ao passar o mouse em tudo), reavaliamos.
+
+**Porcentagens calculadas, não digitadas.** Taxa de aprovação, taxa de sucesso, fatias da rosca, "dia com mais
+publicações", "faixa mais forte" e "pico" saem de contas sobre os números brutos. Os resultados batem com o desenho
+(78,9%, 99,7%, Quinta-feira, 18h às 20h...), e as contas continuam certas quando os dados forem reais.
+
+**Taxa de sucesso só conta tentativas concluídas.** Publicadas ÷ (publicadas + falhas). O que ainda espera envio fica
+fora da conta, como o desenho indica.
+
+**Só o período "Últimos 30 dias" funciona por enquanto.** Os dados de exemplo cobrem só esse período; os outros
+botões ficam desativados até a Fase 3.
+
 **Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
 O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
 resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
