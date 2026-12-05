@@ -127,3 +127,55 @@ export const envios: Envio[] = [
   },
   { id: 48169, idShopee: '2349931', nome: 'Webcam Full HD 1080p', categoria: 'Informática', precoOriginal: 229.0, precoAtual: 149.9, descontoPercentual: 35, enviadoEm: '2026-12-04T18:12:00', status: 'publicado', canal: '@ofertaflow_ofertas', linkShopee: 'shopee.com.br/product/38291/2349931', linkNoCanal: 't.me/ofertaflow_ofertas/4806', visualizacoes: 3940 },
 ]
+
+// Motivos de recusa que o desenho mostra. Na Fase 3 você escolhe um deles
+// (ou nenhum, o motivo é opcional) ao recusar uma oferta.
+export type MotivoDeRecusa =
+  | 'Desconto pouco atrativo'
+  | 'Preço acima do histórico'
+  | 'Vendedor com baixa avaliação'
+  | 'Fora do público do canal'
+  | 'Produto duplicado'
+
+// Um produto recusado. Nunca é apagado: pode ser reavaliado e voltar para
+// os pendentes (só volta a ser publicado com uma nova aprovação).
+export type Recusado = {
+  /** Número da análise (a decisão de recusar). */
+  id: number
+  idShopee: string
+  nome: string
+  categoria: Categoria
+  precoOriginal: number
+  precoAtual: number
+  descontoPercentual: number
+  recusadoEm: string
+  motivo: MotivoDeRecusa
+  observacao?: string
+  descricao?: string
+  linkShopee: string
+}
+
+export const resumoDeRecusas = {
+  total: 274,
+  hoje: 4,
+  diferencaParaOntem: -1,
+  principaisMotivos: [
+    { motivo: 'Desconto pouco atrativo', percentual: 38 },
+    { motivo: 'Preço acima do histórico', percentual: 27 },
+    { motivo: 'Vendedor com baixa avaliação', percentual: 19 },
+  ],
+}
+
+export const recusados: Recusado[] = [
+  { id: 31902, idShopee: '2383310', nome: 'Ring light 26 cm com tripé', categoria: 'Acessórios', precoOriginal: 89.9, precoAtual: 74.9, descontoPercentual: 17, recusadoEm: '2026-12-05T14:31:00', motivo: 'Desconto pouco atrativo', linkShopee: 'shopee.com.br/product/41057/2383310' },
+  { id: 31890, idShopee: '2381142', nome: 'Power bank 10.000 mAh', categoria: 'Acessórios', precoOriginal: 129.9, precoAtual: 99.9, descontoPercentual: 23, recusadoEm: '2026-12-05T12:08:00', motivo: 'Vendedor com baixa avaliação', linkShopee: 'shopee.com.br/product/41057/2381142' },
+  {
+    id: 31877, idShopee: '2378605', nome: 'Headphone Bluetooth com ANC', categoria: 'Áudio', precoOriginal: 399.0, precoAtual: 279.9, descontoPercentual: 30, recusadoEm: '2026-12-05T10:45:00', motivo: 'Preço acima do histórico', linkShopee: 'shopee.com.br/product/41057/2378605',
+    descricao: 'Headphone over-ear com cancelamento ativo de ruído, até 40 h de bateria, Bluetooth 5.3 e microfone para chamadas. Vendido por Loja Áudio Prime (avaliação 4,8).',
+    observacao: 'Esse modelo já saiu por R$ 249,90 no mês passado. Vale esperar uma oferta melhor antes de publicar.',
+  },
+  { id: 31869, idShopee: '2376918', nome: 'Cadeira gamer reclinável', categoria: 'Casa', precoOriginal: 1299.0, precoAtual: 899.9, descontoPercentual: 31, recusadoEm: '2026-12-05T09:12:00', motivo: 'Fora do público do canal', linkShopee: 'shopee.com.br/product/41057/2376918' },
+  { id: 31845, idShopee: '2369477', nome: 'Teclado sem fio compacto', categoria: 'Informática', precoOriginal: 149.9, precoAtual: 119.9, descontoPercentual: 20, recusadoEm: '2026-12-04T20:40:00', motivo: 'Desconto pouco atrativo', linkShopee: 'shopee.com.br/product/41057/2369477' },
+  { id: 31833, idShopee: '2366253', nome: 'TV box 4K com controle', categoria: 'Eletrônicos', precoOriginal: 289.9, precoAtual: 199.9, descontoPercentual: 31, recusadoEm: '2026-12-04T17:25:00', motivo: 'Produto duplicado', linkShopee: 'shopee.com.br/product/41057/2366253' },
+  { id: 31820, idShopee: '2362704', nome: 'Mousepad gamer XL', categoria: 'Informática', precoOriginal: 69.9, precoAtual: 49.9, descontoPercentual: 29, recusadoEm: '2026-12-04T15:03:00', motivo: 'Preço acima do histórico', linkShopee: 'shopee.com.br/product/41057/2362704' },
+]
