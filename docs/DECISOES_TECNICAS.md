@@ -172,3 +172,11 @@ com uma nova aprovação manual. Por enquanto ele fica desativado, junto com "Ab
 Em vez de copiar o código, ele foi para `components/Filtros.tsx` (busca, grupo de botões e seletor),
 `components/PainelLateral.tsx` (painel, caixa de preço, linha de informação e botão desativado),
 `components/BotaoDetalhes.tsx` e `utils/periodo.ts` (filtro Hoje/7/30/90 dias). Cada página monta só o que é dela.
+**Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
+O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
+resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
+incorretos" e informa quantas tentativas restam antes do bloqueio, como no desenho.
+
+**"Manter conectado".** Sem marcar, o login vale 12 horas (`SESSION_MAX_AGE_HORAS`); marcando, 30 dias
+(`MANTER_CONECTADO_DIAS`). O prazo fica gravado na sessão (`expira_em`) e é conferido pelo backend a cada pedido.
+O cookie em si vive no máximo 30 dias no navegador.

@@ -9,6 +9,7 @@ from app.auth.senha import gerar_hash
 from app.config import settings
 from app.main import app
 
+EMAIL_DE_TESTE = "dono@exemplo.com"
 SENHA_DE_TESTE = "senha-de-teste-123"
 # Calculado uma vez só, porque o Argon2 é lento de propósito.
 HASH_DE_TESTE = gerar_hash(SENHA_DE_TESTE)
@@ -16,11 +17,12 @@ HASH_DE_TESTE = gerar_hash(SENHA_DE_TESTE)
 
 @pytest.fixture(autouse=True)
 def senha_configurada(monkeypatch):
-    """Em todo teste, finge que o .env tem o hash da SENHA_DE_TESTE.
+    """Em todo teste, finge que o .env tem o EMAIL_DE_TESTE e o hash da SENHA_DE_TESTE.
 
     O monkeypatch desfaz a troca no fim de cada teste. Também zeramos o
     limite de tentativas, para um teste não atrapalhar o outro.
     """
+    monkeypatch.setattr(settings, "admin_email", EMAIL_DE_TESTE)
     monkeypatch.setattr(settings, "admin_password_hash", SecretStr(HASH_DE_TESTE))
     limite_de_login.limpar_tudo()
     yield
