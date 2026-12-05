@@ -229,3 +229,55 @@ export const publicacoesPorHorario: { dia: string; nomeCompleto: string; valores
   { dia: 'Sáb', nomeCompleto: 'Sábado', valores: [7, 10, 16, 12, 11, 20, 18, 9] },
   { dia: 'Dom', nomeCompleto: 'Domingo', valores: [6, 9, 14, 11, 10, 18, 16, 8] },
 ]
+
+// ---------- Configurações ----------
+// Valores de exemplo do desenho. Nada aqui é salvo: o botão "Salvar" chega
+// na Fase 3. As credenciais NUNCA vêm para o navegador; o que aparece na tela
+// é só a versão mascarada (ex.: "84 •••• •••• 19").
+
+export const TODAS_AS_CATEGORIAS = ['Áudio', 'Informática', 'Eletrônicos', 'Acessórios', 'Casa', 'Moda', 'Beleza', 'Esportes']
+
+export const configuracoesIniciais = {
+  // Telegram
+  canal: '@ofertaflow_ofertas',
+  // Monitoramento
+  intervaloDeBusca: '15 min',
+  descontoMinimo: 25,
+  precoMaximo: 1500,
+  avaliacaoMinima: 4.5,
+  categorias: ['Áudio', 'Informática', 'Eletrônicos', 'Acessórios', 'Casa'],
+  ignorarRepetidos: true,
+  // Aprovação
+  ordenarPorDesconto: true,
+  exigirMotivo: true,
+  destacarExpirando: true,
+  mostrarPrevia: false,
+  avisarNovasOfertas: true,
+  avisarFalhas: true,
+  avisarFilaCheia: true,
+  resumoDiario: false,
+  // Conta e sistema
+  tema: 'Escuro',
+  encerrarPorInatividade: true,
+}
+
+export type Configuracoes = typeof configuracoesIniciais
+
+export const integracoesDetalhadas = {
+  shopee: {
+    perfil: 'ofertaflow',
+    conectadaEm: '28/11/2026',
+    ultimaSincronizacao: 'Hoje às 14:50',
+    appIdMascarado: '84 •••• •••• 19',
+    autorizacaoVenceEm: '17/12/2026',
+    diasParaVencer: 12,
+    ofertasEm30Dias: 1140,
+  },
+  telegram: {
+    tokenSalvoEm: '20/11/2026',
+    nomeDoBot: '@OfertaFlowBot',
+    idDoCanal: '-1001874339201',
+    ultimoTeste: 'hoje às 14:52',
+    ultimaPublicacao: 'hoje às 14:39',
+  },
+}

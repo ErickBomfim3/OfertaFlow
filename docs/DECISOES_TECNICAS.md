@@ -188,6 +188,24 @@ fora da conta, como o desenho indica.
 **Só o período "Últimos 30 dias" funciona por enquanto.** Os dados de exemplo cobrem só esse período; os outros
 botões ficam desativados até a Fase 3.
 
+**Configurações: credenciais nunca chegam ao navegador.** Os campos de App ID, Secret Key e token do bot são
+"protegidos": mostram só uma versão mascarada (com cadeado) e não são `<input>`. Quando a integração for real, o
+backend vai mandar apenas a versão mascarada; o valor inteiro fica no servidor.
+
+**Aprovação manual com interruptor travado.** Na aba Aprovação, o interruptor "Aprovação manual obrigatória" está
+sempre ligado e desativado, e não existe nenhum valor de configuração que o desligue (regra 1 do projeto).
+
+**Mexer, mas não salvar (ainda).** Os campos e interruptores funcionam na tela e mostram o aviso "Você tem N
+alterações não salvas", com "Descartar" funcionando. "Salvar alterações" e os botões das integrações ficam
+desativados até as fases que trazem o banco (3), o Telegram (4) e a Shopee (5).
+
+**Conta: e-mail e senha continuam no `.env`.** O desenho tem um formulário de troca de senha, mas hoje o login usa
+`ADMIN_EMAIL` e `ADMIN_PASSWORD_HASH` do `.env`. Em vez de um formulário que não funciona, a aba explica como
+trocar a senha com o script. O nome do desenho (um nome de pessoa de exemplo) virou "Administrador".
+
+**Aba escolhida na URL.** `/configuracoes?secao=telegram` abre direto na aba do Telegram, e o "voltar" do navegador
+volta para a aba anterior (`useSearchParams` do React Router).
+
 **Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
 O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
 resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
