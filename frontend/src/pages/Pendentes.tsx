@@ -1,11 +1,12 @@
-// Página "Produtos pendentes". Por enquanto só mostra o título: o conteúdo vem depois
-// que as telas forem desenhadas.
+import CabecalhoDaPagina from '../components/CabecalhoDaPagina'
+
+// Página "Produtos pendentes". O conteúdo entra numa próxima etapa.
 function Pendentes() {
   return (
-    <section className="p-8">
-      <h1 className="text-2xl font-bold text-slate-800">Produtos pendentes</h1>
-      <p className="mt-2 text-slate-500">Página em construção.</p>
-    </section>
+    <CabecalhoDaPagina
+      titulo="Produtos pendentes"
+      descricao="Revise cada oferta encontrada e decida o que será publicado no Telegram."
+    />
   )
 }
 

@@ -1,11 +1,12 @@
-// Página "Produtos enviados". Por enquanto só mostra o título: o conteúdo vem depois
-// que as telas forem desenhadas.
+import CabecalhoDaPagina from '../components/CabecalhoDaPagina'
+
+// Página "Produtos enviados". O conteúdo entra numa próxima etapa.
 function Enviados() {
   return (
-    <section className="p-8">
-      <h1 className="text-2xl font-bold text-slate-800">Produtos enviados</h1>
-      <p className="mt-2 text-slate-500">Página em construção.</p>
-    </section>
+    <CabecalhoDaPagina
+      titulo="Produtos enviados"
+      descricao="Histórico das ofertas publicadas no canal do Telegram. Ofertas aprovadas que ainda aguardam publicação não aparecem aqui."
+    />
   )
 }
 

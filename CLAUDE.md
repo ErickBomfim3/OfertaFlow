@@ -30,6 +30,8 @@ backend/
 frontend/                   # React + TypeScript + Tailwind (Vite)
   src/
     App.tsx                 # lista de rotas (React Router)
+    index.css               # cores e fonte do desenho (tokens do Tailwind)
+    components/             # Layout (barra lateral) e pedaços reutilizáveis
     pages/                  # uma página por rota
 docs/
 .env.example                # modelo do .env (sem segredos)

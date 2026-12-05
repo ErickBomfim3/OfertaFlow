@@ -1,11 +1,12 @@
-// Página "Configurações". Por enquanto só mostra o título: o conteúdo vem depois
-// que as telas forem desenhadas.
+import CabecalhoDaPagina from '../components/CabecalhoDaPagina'
+
+// Página "Configurações". O conteúdo entra numa próxima etapa.
 function Configuracoes() {
   return (
-    <section className="p-8">
-      <h1 className="text-2xl font-bold text-slate-800">Configurações</h1>
-      <p className="mt-2 text-slate-500">Página em construção.</p>
-    </section>
+    <CabecalhoDaPagina
+      titulo="Configurações"
+      descricao="Gerencie as integrações e o funcionamento do OfertaFlow. A aprovação manual de cada oferta é sempre obrigatória."
+    />
   )
 }
 
