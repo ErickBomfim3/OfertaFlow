@@ -131,6 +131,7 @@ precisarem de gráficos mais complexos, reavaliamos.
 
 **Botões de aprovar e recusar desativados até a Fase 3.** Eles aparecem como no desenho, mas com `disabled` e a
 dica "Disponível na Fase 3", para ninguém achar que uma oferta foi aprovada de verdade.
+
 **Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
 O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
 resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
