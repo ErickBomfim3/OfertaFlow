@@ -36,3 +36,14 @@ def test_libera_depois_da_janela(monkeypatch):
 
     assert contador.esta_bloqueado("1.2.3.4") is False
     assert contador.segundos_ate_liberar("1.2.3.4") == 0
+
+
+def test_tentativas_restantes_diminui_a_cada_falha():
+    contador = LimiteDeTentativas(maximo=3, janela=60)
+
+    assert contador.tentativas_restantes("1.2.3.4") == 3
+    contador.registrar_falha("1.2.3.4")
+    assert contador.tentativas_restantes("1.2.3.4") == 2
+    contador.registrar_falha("1.2.3.4")
+    contador.registrar_falha("1.2.3.4")
+    assert contador.tentativas_restantes("1.2.3.4") == 0
