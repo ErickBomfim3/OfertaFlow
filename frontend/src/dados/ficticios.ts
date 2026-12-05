@@ -10,12 +10,17 @@
 
 export type StatusDaOferta = 'pendente' | 'aprovado' | 'publicado' | 'recusado'
 
+export type Categoria = 'Áudio' | 'Informática' | 'Eletrônicos' | 'Acessórios'
+
 export type OfertaPendente = {
   id: number
+  idShopee: string
   nome: string
+  categoria: Categoria
   precoOriginal: number
   precoAtual: number
   descontoPercentual: number
+  minutosNaFila: number
 }
 
 export type Atividade = {
@@ -36,10 +41,15 @@ export const indicadores = {
 }
 
 export const ofertasPendentes: OfertaPendente[] = [
-  { id: 1, nome: 'Fone Bluetooth', precoOriginal: 138.31, precoAtual: 89.9, descontoPercentual: 35 },
-  { id: 2, nome: 'Teclado Mecânico', precoOriginal: 199.87, precoAtual: 149.9, descontoPercentual: 25 },
-  { id: 3, nome: 'Smartwatch', precoOriginal: 199.83, precoAtual: 119.9, descontoPercentual: 40 },
+  { id: 1, idShopee: '2381947', nome: 'Fone Bluetooth', categoria: 'Áudio', precoOriginal: 138.31, precoAtual: 89.9, descontoPercentual: 35, minutosNaFila: 12 },
+  { id: 2, idShopee: '2379120', nome: 'Teclado Mecânico', categoria: 'Informática', precoOriginal: 199.87, precoAtual: 149.9, descontoPercentual: 25, minutosNaFila: 26 },
+  { id: 3, idShopee: '2377455', nome: 'Smartwatch', categoria: 'Eletrônicos', precoOriginal: 199.83, precoAtual: 119.9, descontoPercentual: 40, minutosNaFila: 41 },
+  { id: 4, idShopee: '2374018', nome: 'Mouse sem fio', categoria: 'Informática', precoOriginal: 79.9, precoAtual: 54.9, descontoPercentual: 31, minutosNaFila: 60 },
+  { id: 5, idShopee: '2370862', nome: 'Caixa de som Bluetooth', categoria: 'Áudio', precoOriginal: 249.0, precoAtual: 169.9, descontoPercentual: 32, minutosNaFila: 75 },
+  { id: 6, idShopee: '2368533', nome: 'Carregador USB-C 20W', categoria: 'Acessórios', precoOriginal: 89.9, precoAtual: 59.9, descontoPercentual: 33, minutosNaFila: 120 },
 ]
+
+export const resumoDeHoje = { encontrados: 18, aprovados: 12, recusados: 4 }
 
 export const desempenhoDaSemana: PontoDoGrafico[] = [
   { dia: 'Seg', encontradas: 140, publicadas: 112 },

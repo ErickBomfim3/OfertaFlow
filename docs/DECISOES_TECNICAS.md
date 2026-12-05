@@ -142,3 +142,8 @@ sessão (`exigir_login`).
 **Partes do desenho de login deixadas de fora:** os links "Termos de uso", "Privacidade" e "Fale com o suporte"
 (ainda não existem essas páginas) e o e-mail de exemplo no campo. "Esqueceu sua senha?" mostra como gerar uma senha
 nova com o script, já que só existe um usuário e não há envio de e-mail.
+
+**Pendentes: busca, filtro e ordenação calculados na tela.** A lista visível é recalculada a cada mudança
+(`filter` + `sort`) a partir dos dados, sem guardar cópia filtrada. Com dados reais (Fase 3), a busca e a paginação
+devem ir para o backend, porque a fila pode ficar grande. A paginação do desenho fica para essa hora.
+A seleção em lote já funciona; os botões de aprovar e recusar seguem desativados até a Fase 3.
