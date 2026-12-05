@@ -38,6 +38,10 @@ class LimiteDeTentativas:
             return 0
         return max(1, int(self.janela - (time.monotonic() - recentes[0])) + 1)
 
+    def tentativas_restantes(self, ip: str) -> int:
+        """Quantas senhas erradas ainda cabem antes do bloqueio."""
+        return max(0, self.maximo - len(self._falhas_recentes(ip)))
+
     def registrar_falha(self, ip: str) -> None:
         self._falhas_recentes(ip).append(time.monotonic())
 

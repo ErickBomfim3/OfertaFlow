@@ -147,3 +147,11 @@ nova com o script, já que só existe um usuário e não há envio de e-mail.
 (`filter` + `sort`) a partir dos dados, sem guardar cópia filtrada. Com dados reais (Fase 3), a busca e a paginação
 devem ir para o backend, porque a fila pode ficar grande. A paginação do desenho fica para essa hora.
 A seleção em lote já funciona; os botões de aprovar e recusar seguem desativados até a Fase 3.
+**Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
+O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
+resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
+incorretos" e informa quantas tentativas restam antes do bloqueio, como no desenho.
+
+**"Manter conectado".** Sem marcar, o login vale 12 horas (`SESSION_MAX_AGE_HORAS`); marcando, 30 dias
+(`MANTER_CONECTADO_DIAS`). O prazo fica gravado na sessão (`expira_em`) e é conferido pelo backend a cada pedido.
+O cookie em si vive no máximo 30 dias no navegador.
