@@ -31,7 +31,9 @@ app.add_middleware(
     SessionMiddleware,
     secret_key=chave_da_sessao,
     session_cookie="sessao_painel",
-    max_age=settings.session_max_age_horas * 60 * 60,
+    # Validade máxima do cookie no navegador. O prazo de cada login (12 horas
+    # ou 30 dias) é conferido pelo backend, em app/auth/dependencias.py.
+    max_age=settings.manter_conectado_dias * 24 * 60 * 60,
     same_site="lax",  # o navegador não manda o cookie em pedidos vindos de outros sites
     https_only=settings.cookie_somente_https,
 )

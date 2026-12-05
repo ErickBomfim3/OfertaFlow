@@ -1,16 +1,21 @@
 """Testes das rotas de login: /api/auth/login, /logout e /me."""
 
+import time
+
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
 from app.auth.limite import MAX_TENTATIVAS
 from app.config import settings
 from app.main import app
-from tests.conftest import SENHA_DE_TESTE
+from tests.conftest import EMAIL_DE_TESTE, SENHA_DE_TESTE
 
 
-def entrar(client, senha=SENHA_DE_TESTE):
-    return client.post("/api/auth/login", json={"senha": senha})
+def entrar(client, email=EMAIL_DE_TESTE, senha=SENHA_DE_TESTE, manter_conectado=False):
+    return client.post(
+        "/api/auth/login",
+        json={"email": email, "senha": senha, "manter_conectado": manter_conectado},
+    )
 
 
 def test_sem_login_me_diz_que_nao_esta_logado(client):
@@ -20,7 +25,7 @@ def test_sem_login_me_diz_que_nao_esta_logado(client):
     assert resposta.json() == {"logado": False}
 
 
-def test_senha_certa_faz_login(client):
+def test_email_e_senha_certos_fazem_login(client):
     resposta = entrar(client)
 
     assert resposta.status_code == 200
@@ -28,11 +33,28 @@ def test_senha_certa_faz_login(client):
     assert client.get("/api/auth/me").json() == {"logado": True}
 
 
-def test_senha_errada_e_recusada(client):
-    resposta = entrar(client, "senha-errada")
+def test_email_ignora_maiusculas_e_espacos(client):
+    assert entrar(client, email="  Dono@Exemplo.COM ").status_code == 200
+
+
+def test_senha_errada_e_recusada_com_tentativas_restantes(client):
+    resposta = entrar(client, senha="senha-errada")
 
     assert resposta.status_code == 401
+    assert resposta.json()["detail"] == {
+        "mensagem": "E-mail ou senha incorretos.",
+        "tentativas_restantes": MAX_TENTATIVAS - 1,
+    }
     assert client.get("/api/auth/me").json() == {"logado": False}
+
+
+def test_email_errado_e_recusado_com_a_mesma_mensagem(client):
+    errado_email = entrar(client, email="outro@exemplo.com")
+    errada_senha = entrar(client, senha="senha-errada")
+
+    assert errado_email.status_code == 401
+    # A mensagem não revela qual dos dois estava errado.
+    assert errado_email.json()["detail"]["mensagem"] == errada_senha.json()["detail"]["mensagem"]
 
 
 def test_cookie_de_sessao_e_httponly_e_samesite(client):
@@ -72,37 +94,62 @@ def test_cookie_alterado_e_ignorado(client):
     assert outro.get("/api/auth/me").json() == {"logado": False}
 
 
-def test_sem_hash_no_env_ninguem_entra(client, monkeypatch):
-    monkeypatch.setattr(settings, "admin_password_hash", SecretStr(""))
+def test_login_expira_depois_do_prazo(client, monkeypatch):
+    entrar(client)
+    assert client.get("/api/auth/me").json() == {"logado": True}
 
+    # Avança o relógio 12 horas e 1 segundo, em vez de esperar de verdade.
+    agora = time.time()
+    monkeypatch.setattr(time, "time", lambda: agora + 12 * 60 * 60 + 1)
+
+    assert client.get("/api/auth/me").json() == {"logado": False}
+
+
+def test_manter_conectado_dura_mais(client, monkeypatch):
+    entrar(client, manter_conectado=True)
+
+    agora = time.time()
+    monkeypatch.setattr(time, "time", lambda: agora + 13 * 60 * 60)  # 13 horas depois
+    assert client.get("/api/auth/me").json() == {"logado": True}
+
+    monkeypatch.setattr(time, "time", lambda: agora + 31 * 24 * 60 * 60)  # 31 dias depois
+    assert client.get("/api/auth/me").json() == {"logado": False}
+
+
+def test_sem_email_ou_hash_no_env_ninguem_entra(client, monkeypatch):
+    monkeypatch.setattr(settings, "admin_email", "")
     assert entrar(client).status_code == 401
-    assert entrar(client, "").status_code == 401
+    assert entrar(client, email="").status_code == 401
+
+    monkeypatch.setattr(settings, "admin_email", EMAIL_DE_TESTE)
+    monkeypatch.setattr(settings, "admin_password_hash", SecretStr(""))
+    assert entrar(client).status_code == 401
 
 
 def test_muitas_tentativas_erradas_bloqueiam_o_login(client):
     for _ in range(MAX_TENTATIVAS):
-        assert entrar(client, "senha-errada").status_code == 401
+        assert entrar(client, senha="senha-errada").status_code == 401
 
     # Bloqueado: nem a senha certa entra agora.
     resposta = entrar(client)
 
     assert resposta.status_code == 429
+    assert resposta.json()["detail"]["tentativas_restantes"] == 0
     assert int(resposta.headers["retry-after"]) > 0
     assert client.get("/api/auth/me").json() == {"logado": False}
 
 
 def test_login_certo_zera_as_tentativas_erradas(client):
     for _ in range(MAX_TENTATIVAS - 1):
-        entrar(client, "senha-errada")
+        entrar(client, senha="senha-errada")
 
     assert entrar(client).status_code == 200
 
     # A contagem recomeçou: mais uma senha errada não bloqueia.
-    assert entrar(client, "senha-errada").status_code == 401
+    assert entrar(client, senha="senha-errada").status_code == 401
     assert entrar(client).status_code == 200
 
 
-def test_login_sem_campo_senha_e_invalido(client):
-    resposta = client.post("/api/auth/login", json={})
-
-    assert resposta.status_code == 422
+def test_login_sem_campos_e_invalido(client):
+    assert client.post("/api/auth/login", json={}).status_code == 422
+    assert client.post("/api/auth/login", json={"senha": SENHA_DE_TESTE}).status_code == 422
