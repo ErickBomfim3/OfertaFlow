@@ -124,6 +124,7 @@ claramente marcado e fica num lugar só, fácil de apagar quando os dados reais 
 
 **Formatação brasileira com `Intl`.** Preços e números usam `Intl.NumberFormat('pt-BR')`, que já vem no navegador
 (R$ 89,90 e 1.284). Sem biblioteca nova.
+
 **Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
 O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
 resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
