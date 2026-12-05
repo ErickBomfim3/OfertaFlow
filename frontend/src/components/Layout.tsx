@@ -5,12 +5,15 @@ import {
   CircleX,
   Clock,
   LayoutDashboard,
+  LogOut,
   Send,
   Settings,
   UserRound,
   Zap,
 } from 'lucide-react'
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, useNavigate } from 'react-router'
+
+import { sair } from '../api/auth'
 
 // Itens do menu lateral: endereço, texto e ícone de cada página.
 type ItemDoMenu = { para: string; texto: string; Icone: LucideIcon }
@@ -27,6 +30,13 @@ const MENU: ItemDoMenu[] = [
 // Estrutura comum a todas as páginas do painel: barra lateral fixa à
 // esquerda e, à direita, o conteúdo da página atual (o <Outlet />).
 function Layout() {
+  const navigate = useNavigate()
+
+  async function aoSair() {
+    await sair()
+    navigate('/login', { replace: true })
+  }
+
   return (
     <div className="flex min-h-screen">
       <aside className="sticky top-0 flex h-screen w-58 shrink-0 flex-col gap-7.5 bg-lateral px-4 pt-8 pb-6">
@@ -69,10 +79,19 @@ function Layout() {
           <div className="flex size-9 items-center justify-center rounded-full bg-cartao text-texto-sec">
             <UserRound size={18} aria-hidden />
           </div>
-          <div>
+          <div className="flex-1">
             <p className="text-xs font-semibold">Administrador</p>
             <p className="text-[11px] text-texto-sec">Conta principal</p>
           </div>
+          <button
+            type="button"
+            onClick={aoSair}
+            title="Sair"
+            aria-label="Sair do painel"
+            className="rounded-md p-1.5 text-texto-sec hover:bg-cartao hover:text-texto"
+          >
+            <LogOut size={16} aria-hidden />
+          </button>
         </div>
       </aside>
 

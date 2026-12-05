@@ -133,7 +133,12 @@ npm install        # na primeira vez e sempre que o package.json mudar
 npm run dev
 ```
 
-Abra http://localhost:5173. Deve aparecer o painel escuro com a barra lateral do OfertaFlow e o título "Dashboard".
+**Deixe o backend rodando** (passo 4.5) num terminal: o frontend repassa para ele todo endereço que começa
+com `/api` (configurado em `frontend/vite.config.ts`).
+
+Abra http://localhost:5173. Aparece a tela de login: entre com o `ADMIN_EMAIL` e a senha do passo 4.6. Depois do
+login vem o Dashboard, com a barra lateral do OfertaFlow. Para sair, use o ícone ao lado de "Administrador".
+Se o backend não estiver rodando, a tela de login avisa que não conseguiu falar com o servidor.
 Cada página tem seu endereço: experimente http://localhost:5173/pendentes ou http://localhost:5173/configuracoes.
 
 Outros comandos úteis:
