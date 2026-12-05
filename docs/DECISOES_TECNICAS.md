@@ -205,6 +205,7 @@ trocar a senha com o script. O nome do desenho (um nome de pessoa de exemplo) vi
 
 **Aba escolhida na URL.** `/configuracoes?secao=telegram` abre direto na aba do Telegram, e o "voltar" do navegador
 volta para a aba anterior (`useSearchParams` do React Router).
+
 **Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
 O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
 resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
