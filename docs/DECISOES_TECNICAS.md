@@ -187,3 +187,11 @@ fora da conta, como o desenho indica.
 
 **Só o período "Últimos 30 dias" funciona por enquanto.** Os dados de exemplo cobrem só esse período; os outros
 botões ficam desativados até a Fase 3.
+**Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
+O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
+resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
+incorretos" e informa quantas tentativas restam antes do bloqueio, como no desenho.
+
+**"Manter conectado".** Sem marcar, o login vale 12 horas (`SESSION_MAX_AGE_HORAS`); marcando, 30 dias
+(`MANTER_CONECTADO_DIAS`). O prazo fica gravado na sessão (`expira_em`) e é conferido pelo backend a cada pedido.
+O cookie em si vive no máximo 30 dias no navegador.
