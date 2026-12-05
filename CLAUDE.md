@@ -33,6 +33,8 @@ frontend/                   # React + TypeScript + Tailwind (Vite)
     index.css               # cores e fonte do desenho (tokens do Tailwind)
     components/             # Layout (barra lateral) e pedaços reutilizáveis
     pages/                  # uma página por rota
+    dados/ficticios.ts      # dados de exemplo (até a Fase 3), sempre com o aviso na tela
+    utils/formatar.ts       # formatação de preços e números (pt-BR)
 docs/
 .env.example                # modelo do .env (sem segredos)
 ```
