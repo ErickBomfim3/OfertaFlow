@@ -18,3 +18,16 @@ export function formatarTempoNaFila(minutos: number): string {
   if (minutos < 60) return `há ${minutos} min`
   return `há ${Math.floor(minutos / 60)} h`
 }
+
+const data = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+const hora = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
+
+/** "2026-12-05T14:37:00" → "05/12/2026" */
+export function formatarData(iso: string): string {
+  return data.format(new Date(iso))
+}
+
+/** "2026-12-05T14:37:00" → "14:37" */
+export function formatarHora(iso: string): string {
+  return hora.format(new Date(iso))
+}

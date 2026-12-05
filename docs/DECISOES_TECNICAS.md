@@ -148,6 +148,22 @@ nova com o script, já que só existe um usuário e não há envio de e-mail.
 devem ir para o backend, porque a fila pode ficar grande. A paginação do desenho fica para essa hora.
 A seleção em lote já funciona; os botões de aprovar e recusar seguem desativados até a Fase 3.
 
+**Enviados: falhas aparecem, mas não contam como enviadas.** O desenho mostra na mesma lista os envios publicados
+e os que falharam, cada um com seu status ("Publicado" ou "Falha no envio"). Seguimos isso, mas só "Publicado"
+(confirmado pelo Telegram, com número da mensagem) entra no total de enviados. A falha mostra o motivo, o código e
+em qual tentativa está, para o dono saber o que corrigir.
+
+**Detalhes do envio num painel lateral.** O botão "Detalhes" abre um painel por cima da página, que fecha no X, no
+Esc ou clicando fora. Não é uma página nova: é um estado (`aberto`) da página de enviados.
+
+**Links e ações de exemplo desativados.** Os links da Shopee e do Telegram nos dados fictícios aparecem só como
+texto, para não levarem a um produto ou canal de verdade. "Ver publicação no canal", "Abrir na Shopee" e "Tentar
+publicar novamente" ficam desativados até existirem publicações e ofertas reais. "Copiar mensagem" já funciona.
+
+**"Agora" fixo nos dados fictícios.** O filtro de período (Hoje, 7, 30, 90 dias) compara as datas com
+`agoraFicticio` em vez do relógio do computador, senão os exemplos sumiriam do filtro "Hoje" no dia seguinte.
+Com dados reais, o filtro passa a usar a data de verdade (e provavelmente vai para o backend).
+
 **Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
 O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
 resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha

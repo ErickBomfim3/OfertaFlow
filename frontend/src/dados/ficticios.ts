@@ -10,7 +10,7 @@
 
 export type StatusDaOferta = 'pendente' | 'aprovado' | 'publicado' | 'recusado'
 
-export type Categoria = 'Áudio' | 'Informática' | 'Eletrônicos' | 'Acessórios'
+export type Categoria = 'Áudio' | 'Informática' | 'Eletrônicos' | 'Acessórios' | 'Casa'
 
 export type OfertaPendente = {
   id: number
@@ -29,6 +29,38 @@ export type Atividade = {
   descricao: string
   status: StatusDaOferta
   horario: string
+}
+
+// Um envio ao Telegram. Só conta como "publicado" quando o Telegram confirma
+// (devolve o número da mensagem). Se o Telegram recusou, o envio fica como
+// "falha", com o motivo, e não entra no total de enviados.
+export type StatusDoEnvio = 'publicado' | 'falha'
+
+export type ErroDeEnvio = {
+  titulo: string
+  descricao: string
+  codigo: string
+  tentativa: number
+  maximoDeTentativas: number
+}
+
+export type Envio = {
+  id: number
+  idShopee: string
+  nome: string
+  categoria: Categoria
+  precoOriginal: number
+  precoAtual: number
+  descontoPercentual: number
+  /** Data e hora da publicação (ou da última tentativa, se falhou), no formato ISO. */
+  enviadoEm: string
+  status: StatusDoEnvio
+  canal: string
+  linkShopee: string
+  /** Só existe quando o Telegram confirmou a publicação. */
+  linkNoCanal?: string
+  visualizacoes?: number
+  erro?: ErroDeEnvio
 }
 
 export type PontoDoGrafico = { dia: string; encontradas: number; publicadas: number }
@@ -71,4 +103,27 @@ export const atividadesRecentes: Atividade[] = [
   { id: 2, titulo: 'Mouse sem fio aprovado', descricao: 'Aprovado pelo administrador', status: 'aprovado', horario: '14:38' },
   { id: 3, titulo: 'Caixa de som publicada', descricao: 'Enviada para o canal do Telegram', status: 'publicado', horario: '14:37' },
   { id: 4, titulo: 'Carregador USB-C recusado', descricao: 'Removido da fila de aprovação', status: 'recusado', horario: '14:31' },
+]
+
+// "Agora" de mentira, usado pelos filtros de período (Hoje, 7 dias...) da
+// página de enviados. Se usássemos a data real do computador, os exemplos
+// abaixo sumiriam do filtro "Hoje" a partir de amanhã.
+export const agoraFicticio = new Date('2026-12-05T15:00:00')
+
+export const resumoDeEnvios = { totalPublicados: 986, enviadosHoje: 12, aMaisQueOntem: 3, falhas: 3, aguardandoNovaTentativa: 2 }
+
+export const envios: Envio[] = [
+  { id: 48215, idShopee: '2374018', nome: 'Mouse sem fio', categoria: 'Informática', precoOriginal: 79.9, precoAtual: 54.9, descontoPercentual: 31, enviadoEm: '2026-12-05T14:39:00', status: 'publicado', canal: '@ofertaflow_ofertas', linkShopee: 'shopee.com.br/product/38291/2374018', linkNoCanal: 't.me/ofertaflow_ofertas/4822', visualizacoes: 1102 },
+  { id: 48213, idShopee: '2370862', nome: 'Caixa de som Bluetooth', categoria: 'Áudio', precoOriginal: 249.0, precoAtual: 169.9, descontoPercentual: 32, enviadoEm: '2026-12-05T14:37:00', status: 'publicado', canal: '@ofertaflow_ofertas', linkShopee: 'shopee.com.br/product/38291/2370862', linkNoCanal: 't.me/ofertaflow_ofertas/4821', visualizacoes: 1284 },
+  {
+    id: 48207, idShopee: '2365210', nome: 'Fone TWS com estojo de carga', categoria: 'Áudio', precoOriginal: 119.9, precoAtual: 69.9, descontoPercentual: 42, enviadoEm: '2026-12-05T13:52:00', status: 'falha', canal: '@ofertaflow_ofertas', linkShopee: 'shopee.com.br/product/38291/2365210',
+    erro: { titulo: 'Falha no envio ao Telegram', descricao: 'O bot não tem permissão para publicar no canal @ofertaflow_ofertas. Verifique se ele ainda é administrador do canal e tente novamente.', codigo: '403 – Forbidden', tentativa: 2, maximoDeTentativas: 3 },
+  },
+  { id: 48198, idShopee: '2361774', nome: 'Lâmpada inteligente Wi-Fi', categoria: 'Casa', precoOriginal: 59.9, precoAtual: 39.9, descontoPercentual: 33, enviadoEm: '2026-12-05T11:20:00', status: 'publicado', canal: '@ofertaflow_ofertas', linkShopee: 'shopee.com.br/product/38291/2361774', linkNoCanal: 't.me/ofertaflow_ofertas/4818', visualizacoes: 2310 },
+  { id: 48190, idShopee: '2358096', nome: 'Garrafa térmica 500 ml', categoria: 'Casa', precoOriginal: 89.9, precoAtual: 49.9, descontoPercentual: 44, enviadoEm: '2026-12-05T09:05:00', status: 'publicado', canal: '@ofertaflow_ofertas', linkShopee: 'shopee.com.br/product/38291/2358096', linkNoCanal: 't.me/ofertaflow_ofertas/4815', visualizacoes: 2875 },
+  {
+    id: 48176, idShopee: '2352448', nome: 'Hub USB-C 7 em 1', categoria: 'Acessórios', precoOriginal: 159.9, precoAtual: 99.9, descontoPercentual: 38, enviadoEm: '2026-12-04T21:48:00', status: 'falha', canal: '@ofertaflow_ofertas', linkShopee: 'shopee.com.br/product/38291/2352448',
+    erro: { titulo: 'Telegram pediu para esperar', descricao: 'O canal recebeu muitas mensagens em pouco tempo e o Telegram pediu uma pausa antes do próximo envio. Uma nova tentativa será feita automaticamente.', codigo: '429 – Too Many Requests', tentativa: 1, maximoDeTentativas: 3 },
+  },
+  { id: 48169, idShopee: '2349931', nome: 'Webcam Full HD 1080p', categoria: 'Informática', precoOriginal: 229.0, precoAtual: 149.9, descontoPercentual: 35, enviadoEm: '2026-12-04T18:12:00', status: 'publicado', canal: '@ofertaflow_ofertas', linkShopee: 'shopee.com.br/product/38291/2349931', linkNoCanal: 't.me/ofertaflow_ofertas/4806', visualizacoes: 3940 },
 ]
