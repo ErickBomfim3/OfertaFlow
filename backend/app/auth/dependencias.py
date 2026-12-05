@@ -10,11 +10,19 @@ ou, para proteger todas as rotas de um grupo de uma vez:
     router = APIRouter(prefix="/api/ofertas", dependencies=[Depends(exigir_login)])
 """
 
+import time
+
 from fastapi import HTTPException, Request, status
 
 
 def esta_logado(request: Request) -> bool:
-    return request.session.get("logado") is True
+    """Logado = a sessão diz que sim e o prazo ("expira_em") ainda não passou."""
+    expira_em = request.session.get("expira_em")
+    return (
+        request.session.get("logado") is True
+        and isinstance(expira_em, int)
+        and time.time() < expira_em
+    )
 
 
 def exigir_login(request: Request) -> None:

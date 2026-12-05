@@ -210,3 +210,12 @@ volta para a aba anterior (`useSearchParams` do React Router).
 para as próximas fases: paginação das listas (Fase 3, junto com a busca no backend), salvar configurações e aprovar
 ou recusar de verdade (Fase 3), publicar e reenviar ao Telegram (Fase 4) e as ações da Shopee (Fase 5). O sino de
 notificações do cabeçalho do desenho também fica para quando houver eventos reais.
+
+**Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
+O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
+resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
+incorretos" e informa quantas tentativas restam antes do bloqueio, como no desenho.
+
+**"Manter conectado".** Sem marcar, o login vale 12 horas (`SESSION_MAX_AGE_HORAS`); marcando, 30 dias
+(`MANTER_CONECTADO_DIAS`). O prazo fica gravado na sessão (`expira_em`) e é conferido pelo backend a cada pedido.
+O cookie em si vive no máximo 30 dias no navegador.
