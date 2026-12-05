@@ -103,3 +103,12 @@ com HTTPS (Fase 8), ligamos `COOKIE_SOMENTE_HTTPS=true` para o cookie nunca traf
 "rede de segurança" pega todas as rotas `/api` da documentação automática (OpenAPI), chama cada uma sem
 login e falha se alguma não responder 401. Assim, esquecer a proteção numa rota nova quebra os testes
 em vez de deixar o painel aberto. Só `/api/auth/login`, `/logout`, `/me` e `/health` ficam públicas.
+
+**Login com e-mail e senha (decisão do Erick em 2026-12-05, seguindo o desenho).** O `.env` ganhou `ADMIN_EMAIL`.
+O e-mail é comparado sem diferenciar maiúsculas. A senha é conferida mesmo quando o e-mail está errado, para a
+resposta demorar o mesmo tempo e não revelar se o e-mail existe. A mensagem de erro é sempre "E-mail ou senha
+incorretos" e informa quantas tentativas restam antes do bloqueio, como no desenho.
+
+**"Manter conectado".** Sem marcar, o login vale 12 horas (`SESSION_MAX_AGE_HORAS`); marcando, 30 dias
+(`MANTER_CONECTADO_DIAS`). O prazo fica gravado na sessão (`expira_em`) e é conferido pelo backend a cada pedido.
+O cookie em si vive no máximo 30 dias no navegador.

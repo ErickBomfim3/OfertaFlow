@@ -69,7 +69,7 @@ pip install -r requirements.txt
 pytest
 ```
 
-O esperado é que todos passem (algo como `27 passed`). Se algum teste falhar, o pytest mostra qual e por quê.
+O esperado é que todos passem (algo como `32 passed`). Se algum teste falhar, o pytest mostra qual e por quê.
 
 **4.5. Subir o servidor:**
 
@@ -86,7 +86,10 @@ Para parar o servidor: `Ctrl + C` no terminal.
 
 O banco de dados SQLite é criado sozinho em `backend/central_de_ofertas.db` quando for usado.
 
-**4.6. Criar a senha do painel** (só na primeira vez, ou para trocar a senha):
+**4.6. Criar o acesso ao painel** (só na primeira vez, ou para trocar a senha):
+
+Coloque no `.env` o e-mail que você vai usar para entrar: `ADMIN_EMAIL=voce@exemplo.com`.
+
 
 O painel é protegido por senha. O `.env` guarda só o *hash* da senha (uma "impressão digital" que não
 dá para reverter), nunca a senha em si. Com o ambiente virtual ativo, dentro de `backend/`:
@@ -104,7 +107,7 @@ Gere também a chave secreta da sessão e coloque no `.env` como `SESSION_SECRET
 python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
-Sem o `ADMIN_PASSWORD_HASH`, ninguém consegue entrar no painel (nem com a senha certa). Sem o
+Sem o `ADMIN_EMAIL` ou o `ADMIN_PASSWORD_HASH`, ninguém consegue entrar no painel (nem com a senha certa). Sem o
 `SESSION_SECRET`, o login funciona, mas você é deslogado sempre que o servidor reinicia.
 
 **4.7. Testar o login pela documentação da API:**
@@ -112,7 +115,7 @@ Sem o `ADMIN_PASSWORD_HASH`, ninguém consegue entrar no painel (nem com a senha
 Com o servidor rodando, abra http://127.0.0.1:8000/docs e use as rotas do grupo **login**:
 
 1. `GET /api/auth/me` → `{"logado": false}`.
-2. `POST /api/auth/login` com `{"senha": "sua senha"}` → `{"logado": true}`. O navegador guarda o cookie
+2. `POST /api/auth/login` com `{"email": "seu e-mail", "senha": "sua senha", "manter_conectado": false}` → `{"logado": true}`. O navegador guarda o cookie
    `sessao_painel`.
 3. `GET /api/auth/me` de novo → `{"logado": true}`.
 4. `POST /api/auth/logout` → `{"logado": false}`.
