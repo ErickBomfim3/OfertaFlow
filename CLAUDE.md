@@ -22,7 +22,9 @@ backend/
     auth/senha.py           # hash e conferência da senha do painel (Argon2)
     auth/limite.py          # limite de tentativas erradas de login
     auth/dependencias.py    # exigir_login: protege as rotas administrativas
-    database/connection.py  # conexão SQLAlchemy com o SQLite
+    database/connection.py  # conexão SQLAlchemy com o SQLite (liga as chaves estrangeiras)
+  migrations/               # migrações do Alembic (versions/ = uma migração por arquivo)
+  alembic.ini               # configuração do Alembic
   scripts/                  # utilitários de linha de comando (ex.: gerar hash da senha)
   tests/                    # testes com pytest
   requirements.txt
@@ -48,6 +50,8 @@ docs/
 | O quê | Onde | Comando |
 |---|---|---|
 | Subir o backend | `backend/` | `uvicorn app.main:app --reload` |
+| Criar/atualizar o banco | `backend/` | `alembic upgrade head` |
+| Nova migração | `backend/` | `alembic revision --autogenerate -m "descrição"` |
 | Testes do backend | `backend/` | `pytest` |
 | Subir o frontend | `frontend/` | `npm run dev` |
 | Checar o frontend | `frontend/` | `npm run build` e `npm run lint` |
@@ -72,6 +76,7 @@ O dono do projeto está aprendendo desenvolvimento. O projeto também é educaci
 - **Plano antes de mudanças estruturais.**
 - **Explicar ao terminar:** cada decisão tomada e o que cada trecho de código faz, e por quê.
 - Código simples. Sem abstrações desnecessárias. Não sobrescrever código sem necessidade.
+- Mudança no formato do banco só por migração do Alembic, nunca por `create_all`.
 - Informar toda dependência nova (com versão fixa) e conferir que o pacote é oficial antes de adicionar.
 - Todo comportamento importante ganha teste. Rodar `pytest` antes de abrir PR.
 - Atualizar a documentação (README, `docs/`) junto com o código.

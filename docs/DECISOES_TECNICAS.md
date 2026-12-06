@@ -240,3 +240,24 @@ Mercado Livre, Amazon e AliExpress. Foram para o `README.md` (tabela "Planos fut
 
 **Impacto:** nenhum código mudou. A separação entre integrações e regras de negócio, já prevista na arquitetura,
 é o que deve permitir adicionar lojas e canais depois.
+
+---
+
+## 2026-12-06: Fase 3, etapa 3.1: migrações com Alembic
+
+**Decisão:** o formato do banco passa a ser criado e alterado por migrações do **Alembic 1.20.1**
+(`backend/migrations/`), e não por `Base.metadata.create_all()`.
+
+**Por quê:**
+
+- **Alterar tabelas sem perder dados.** `create_all` só cria tabelas que faltam; não muda uma tabela que já existe.
+  A partir da Fase 4 o banco terá publicações reais, e apagar o banco para mudar uma coluna não seria aceitável.
+- **Histórico do banco no Git.** Cada mudança vira um arquivo numerado, revisado no PR como qualquer código.
+- **Caminho para o PostgreSQL.** As mesmas migrações criam o banco do zero em outro sistema.
+- **Pacote oficial.** Mantido pelo projeto SQLAlchemy (`github.com/sqlalchemy/alembic`). Traz junto o `Mako`
+  1.4.3 (modelos dos arquivos de migração), do mesmo projeto.
+
+**Cuidados no SQLite:**
+
+- `render_as_batch=True`: o SQLite não altera colunas diretamente; o Alembic recria a tabela e copia os dados.
+- Chaves estrangeiras ligadas em toda conexão (`PRAGMA foreign_keys=ON`), porque o SQLite vem com elas desligadas.
