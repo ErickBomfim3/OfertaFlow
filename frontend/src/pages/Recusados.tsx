@@ -19,11 +19,9 @@ const ORDENACOES = {
 }
 type Ordenacao = keyof typeof ORDENACOES
 
-// As opções dos filtros saem dos próprios dados, sem repetição.
 const CATEGORIAS = [...new Set(recusados.map((r) => r.categoria))].sort()
 const MOTIVOS = [...new Set(recusados.map((r) => r.motivo))].sort()
 
-// Página de produtos recusados: tudo o que você recusou, guardado para consulta.
 function Recusados() {
   const [busca, setBusca] = useState('')
   const [periodo, setPeriodo] = useState<Periodo>('7 dias')

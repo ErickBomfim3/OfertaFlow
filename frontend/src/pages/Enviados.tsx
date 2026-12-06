@@ -19,17 +19,14 @@ const ORDENACOES = {
 }
 type Ordenacao = keyof typeof ORDENACOES
 
-// As categorias do filtro saem dos próprios envios, sem repetição.
 const CATEGORIAS = [...new Set(envios.map((e) => e.categoria))].sort()
 
-// Página de produtos enviados: o histórico do que foi para o Telegram.
 function Enviados() {
   const [busca, setBusca] = useState('')
   const [periodo, setPeriodo] = useState<Periodo>('7 dias')
   const [categoria, setCategoria] = useState('Todas')
   const [status, setStatus] = useState<StatusDoEnvio | 'todos'>('todos')
   const [ordenacao, setOrdenacao] = useState<Ordenacao>('Mais recentes')
-  // O envio aberto no painel de detalhes (null = painel fechado).
   const [aberto, setAberto] = useState<Envio | null>(null)
 
   const termo = busca.trim().toLowerCase()

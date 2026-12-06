@@ -1,7 +1,5 @@
 import type { StatusDoEnvio } from '../dados/ficticios'
 
-// Etiqueta com bolinha: "Publicado" (verde) ou "Falha no envio" (vermelho).
-// É o componente "Status de envio" do desenho.
 const ESTILOS: Record<StatusDoEnvio, { texto: string; fundo: string; bolinha: string }> = {
   publicado: { texto: 'Publicado', fundo: 'bg-sucesso-fundo text-sucesso-texto', bolinha: 'bg-sucesso' },
   falha: { texto: 'Falha no envio', fundo: 'bg-erro-fundo text-erro-texto', bolinha: 'bg-erro' },

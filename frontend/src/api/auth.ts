@@ -1,10 +1,5 @@
-// Funções que conversam com as rotas de login do backend (/api/auth).
-// O cookie de sessão é enviado e guardado pelo próprio navegador: o
-// JavaScript nunca vê nem mexe nele (ele é HttpOnly).
-
 export type ErroDeLogin = { mensagem: string; tentativasRestantes: number | null }
 
-/** Pergunta ao backend se já existe uma sessão de login válida. */
 export async function estouLogado(): Promise<boolean> {
   const resposta = await fetch('/api/auth/me')
   if (!resposta.ok) return false
@@ -12,7 +7,6 @@ export async function estouLogado(): Promise<boolean> {
   return dados.logado
 }
 
-/** Tenta entrar. Devolve null se deu certo, ou o erro para mostrar na tela. */
 export async function entrar(email: string, senha: string, manterConectado: boolean): Promise<ErroDeLogin | null> {
   let resposta: Response
   try {
@@ -27,7 +21,6 @@ export async function entrar(email: string, senha: string, manterConectado: bool
 
   if (resposta.ok) return null
 
-  // 401 (dados errados) e 429 (bloqueado) trazem { detail: { mensagem, tentativas_restantes } }.
   try {
     const { detail } = await resposta.json()
     return { mensagem: detail.mensagem, tentativasRestantes: detail.tentativas_restantes }
@@ -36,7 +29,6 @@ export async function entrar(email: string, senha: string, manterConectado: bool
   }
 }
 
-/** Encerra a sessão. */
 export async function sair(): Promise<void> {
   await fetch('/api/auth/logout', { method: 'POST' })
 }

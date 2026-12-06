@@ -18,8 +18,6 @@ import {
 } from '../dados/ficticios'
 import { formatarReais } from '../utils/formatar'
 
-// Primeira página depois do login: resumo do que está acontecendo.
-// Por enquanto usa dados fictícios (veja dados/ficticios.ts).
 function Dashboard() {
   return (
     <>
@@ -54,8 +52,6 @@ function Dashboard() {
   )
 }
 
-// ---------- Cabeçalho ----------
-
 function StatusDasIntegracoes() {
   return (
     <div className="flex items-center gap-3.5 text-xs font-medium text-texto-sec">
@@ -73,8 +69,6 @@ function PontoDeStatus({ ligado, texto }: { ligado: boolean; texto: string }) {
     </span>
   )
 }
-
-// ---------- Aprovação rápida ----------
 
 function AprovacaoRapida() {
   return (
@@ -95,7 +89,6 @@ function AprovacaoRapida() {
       </div>
 
       <div className="grid grid-cols-3 gap-3.5">
-        {/* O Dashboard mostra só as 3 primeiras; a lista completa fica em Pendentes. */}
         {ofertasPendentes.slice(0, 3).map((oferta) => (
           <CartaoDeOferta key={oferta.id} oferta={oferta} />
         ))}
@@ -108,7 +101,6 @@ function CartaoDeOferta({ oferta }: { oferta: OfertaPendente }) {
   return (
     <div className="flex flex-col gap-3.5 rounded-[10px] border border-borda bg-cartao-interno p-3.5">
       <div className="flex items-center gap-3">
-        {/* Sem foto real ainda: um ícone ocupa o lugar da imagem do produto. */}
         <div className="flex size-19.5 shrink-0 items-center justify-center rounded-lg bg-campo text-texto-sec">
           <Package size={28} aria-hidden />
         </div>
@@ -125,7 +117,6 @@ function CartaoDeOferta({ oferta }: { oferta: OfertaPendente }) {
         </div>
       </div>
 
-      {/* Os botões ainda não fazem nada: aprovar e recusar de verdade chegam na Fase 3. */}
       <div className="flex gap-2">
         <button
           type="button"
@@ -149,14 +140,10 @@ function CartaoDeOferta({ oferta }: { oferta: OfertaPendente }) {
   )
 }
 
-// ---------- Desempenho (gráfico de linhas desenhado com SVG) ----------
-
 const LARGURA = 700
 const ALTURA = 120
 const VALOR_MAXIMO = 250
 
-// Transforma a lista de valores em pontos "x,y" do SVG. No SVG o y cresce
-// para baixo, por isso fazemos ALTURA - (proporção * ALTURA).
 function pontos(valores: number[]): string {
   const passo = LARGURA / (valores.length - 1)
   return valores.map((v, i) => `${i * passo},${ALTURA - (v / VALOR_MAXIMO) * ALTURA}`).join(' ')
@@ -176,7 +163,6 @@ function Desempenho() {
             <span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-sucesso" /> Publicadas</span>
           </div>
         </div>
-        {/* Só existe o período de 7 dias nos dados de exemplo. */}
         <div className="flex gap-0.75 rounded-[7px] bg-campo p-0.75 text-[10px]">
           {['24h', '7 dias', '30 dias', '90 dias'].map((periodo) => (
             <span
@@ -215,8 +201,6 @@ function Desempenho() {
   )
 }
 
-// ---------- Integrações ----------
-
 function Integracoes() {
   return (
     <Cartao className="flex w-81 flex-col gap-3 p-4.5">
@@ -254,8 +238,6 @@ function LinhaDeIntegracao({ nome, descricao, conectado, Icone, corDoIcone }: Pr
     </div>
   )
 }
-
-// ---------- Atividades recentes ----------
 
 const ICONE_DA_ATIVIDADE: Record<StatusDaOferta, { Icone: LucideIcon; classes: string }> = {
   pendente: { Icone: Package, classes: 'bg-menu-ativo text-[#7cb0ff]' },

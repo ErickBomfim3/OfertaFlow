@@ -8,8 +8,6 @@ import { Mensagem } from '../components/configuracoes/Pecas'
 import { SecaoAprovacao, SecaoConta, SecaoMonitoramento, SecaoShopee, SecaoTelegram } from '../components/configuracoes/Secoes'
 import { type Configuracoes as Config, configuracoesIniciais } from '../dados/ficticios'
 
-// As abas da página. "id" vai na URL (/configuracoes?secao=telegram), assim
-// dá para abrir direto numa aba e o botão "voltar" do navegador funciona.
 const SECOES = [
   { id: 'shopee', nome: 'Integração com Shopee', conectado: true },
   { id: 'telegram', nome: 'Integração com Telegram', conectado: true },
@@ -18,7 +16,6 @@ const SECOES = [
   { id: 'conta', nome: 'Conta e sistema' },
 ] as const
 
-// Em qual aba fica cada valor (para dizer onde estão as alterações não salvas).
 const SECAO_DE_CADA_CAMPO: Record<keyof Config, string> = {
   canal: 'Integração com Telegram',
   intervaloDeBusca: 'Monitoramento de ofertas',
@@ -39,27 +36,22 @@ const SECAO_DE_CADA_CAMPO: Record<keyof Config, string> = {
   encerrarPorInatividade: 'Conta e sistema',
 }
 
-// Compara dois valores. Listas (categorias) são comparadas pelo conteúdo,
-// sem importar a ordem.
 function iguais(a: unknown, b: unknown): boolean {
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((item) => b.includes(item))
   return a === b
 }
 
-// Página de configurações: navegação à esquerda e a aba escolhida à direita.
 function Configuracoes() {
   const [parametros, setParametros] = useSearchParams()
   const secaoNaUrl = parametros.get('secao')
   const secao = SECOES.find((s) => s.id === secaoNaUrl)?.id ?? 'shopee'
 
-  // Os valores na tela. Começam iguais aos "salvos" (configuracoesIniciais).
   const [config, setConfig] = useState<Config>(configuracoesIniciais)
 
   function mudar<K extends keyof Config>(chave: K, valor: Config[K]) {
     setConfig({ ...config, [chave]: valor })
   }
 
-  // Quais campos estão diferentes do que foi "salvo".
   const alterados = (Object.keys(config) as (keyof Config)[]).filter((chave) => !iguais(config[chave], configuracoesIniciais[chave]))
   const secoesAlteradas = [...new Set(alterados.map((chave) => SECAO_DE_CADA_CAMPO[chave]))]
 
@@ -114,7 +106,6 @@ function Configuracoes() {
               >
                 Descartar
               </button>
-              {/* Salvar de verdade precisa do banco de dados (Fase 3). */}
               <button type="button" disabled title="Disponível na Fase 3" className="cursor-not-allowed rounded-md bg-primaria px-3.5 py-2.25 text-xs font-semibold text-white opacity-80">
                 Salvar alterações
               </button>

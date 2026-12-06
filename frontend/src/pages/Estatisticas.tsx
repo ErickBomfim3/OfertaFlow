@@ -21,19 +21,14 @@ import { formatarData, formatarNumero, formatarPercentual } from '../utils/forma
 
 const ROXO = '#8b5cf6'
 
-// Tudo o que é porcentagem ou "destaque" é calculado aqui a partir dos números
-// brutos, e não digitado. Assim, quando os dados forem reais, as contas continuam certas.
 const analisados = e.aprovados + e.recusados
 const taxaDeAprovacao = (e.aprovados / analisados) * 100
-// Só entram na conta as tentativas que terminaram (publicadas + falhas).
-// O que ainda espera envio fica de fora, senão a taxa pareceria pior do que é.
 const tentativasConcluidas = e.publicados + e.falhas
 const taxaDeSucesso = (e.publicados / tentativasConcluidas) * 100
 
 const DIAS_NO_PERIODO = 30
 const inicioDoPeriodo = new Date(agoraFicticio.getTime() - (DIAS_NO_PERIODO - 1) * 24 * 60 * 60 * 1000)
 
-// Página de estatísticas: números e gráficos dos últimos 30 dias.
 function Estatisticas() {
   return (
     <>
@@ -46,8 +41,6 @@ function Estatisticas() {
 
       <div className="flex items-center gap-3">
         <div className="flex gap-0.75 rounded-[7px] bg-campo p-0.75" role="group" aria-label="Período">
-          {/* Os dados de exemplo só têm os últimos 30 dias; os outros períodos
-              chegam junto com os dados reais (Fase 3). */}
           {['Hoje', 'Últimos 7 dias', 'Últimos 30 dias', 'Personalizado'].map((periodo) => {
             const ativo = periodo === 'Últimos 30 dias'
             return (
@@ -149,8 +142,6 @@ function Estatisticas() {
   )
 }
 
-// ---------- Peças da página ----------
-
 type PropsDaTaxa = { titulo: string; formula: string; taxa: number; variacao: number; cor: string; detalhe: string }
 
 function CartaoDeTaxa({ titulo, formula, taxa, variacao, cor, detalhe }: PropsDaTaxa) {
@@ -162,12 +153,10 @@ function CartaoDeTaxa({ titulo, formula, taxa, variacao, cor, detalhe }: PropsDa
       </div>
       <div className="flex items-center gap-3">
         <span className="text-[28px] font-semibold">{formatarPercentual(taxa)}</span>
-        {/* p.p. = pontos percentuais: de 76,5% para 78,9% são +2,4 p.p. */}
         <span className="rounded-[5px] bg-sucesso-fundo px-2 py-0.75 text-[11px] font-semibold text-sucesso-texto">
           +{formatarPercentual(variacao).replace('%', '')} p.p.
         </span>
       </div>
-      {/* A barra é uma caixa escura com outra caixa colorida dentro, da largura da taxa. */}
       <div className="h-2 rounded bg-campo" role="progressbar" aria-valuenow={Math.round(taxa)} aria-valuemin={0} aria-valuemax={100} aria-label={titulo}>
         <div className="h-full rounded" style={{ width: `${taxa}%`, backgroundColor: cor }} />
       </div>
@@ -273,18 +262,15 @@ function MotivosDeRecusa() {
 function PublicacoesPorHorario() {
   const totalDoPeriodo = publicacoesPorHorario.reduce((soma, d) => soma + d.valores.reduce((s, v) => s + v, 0), 0)
 
-  // Dia com mais publicações: soma cada linha e pega a maior.
   const totaisPorDia = publicacoesPorHorario.map((d) => ({ ...d, total: d.valores.reduce((s, v) => s + v, 0) }))
   const melhorDia = totaisPorDia.reduce((a, b) => (b.total > a.total ? b : a))
 
-  // Faixa de horário mais forte: soma cada coluna e pega a maior.
   const totaisPorFaixa = FAIXAS_DE_HORARIO.map((faixa, i) => ({
     faixa,
     total: publicacoesPorHorario.reduce((s, d) => s + d.valores[i], 0),
   }))
   const melhorFaixa = totaisPorFaixa.reduce((a, b) => (b.total > a.total ? b : a))
 
-  // Pico: a célula com o maior número da tabela inteira.
   const celulas = publicacoesPorHorario.flatMap((d) => d.valores.map((valor, i) => ({ dia: d.dia, faixa: FAIXAS_DE_HORARIO[i], valor })))
   const pico = celulas.reduce((a, b) => (b.valor > a.valor ? b : a))
 

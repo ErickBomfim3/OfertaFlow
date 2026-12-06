@@ -1,4 +1,3 @@
-// Título e descrição que aparecem no topo de cada página do painel.
 type Props = { titulo: string; descricao: string }
 
 function CabecalhoDaPagina({ titulo, descricao }: Props) {

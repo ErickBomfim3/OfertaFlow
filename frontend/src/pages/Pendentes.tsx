@@ -10,8 +10,6 @@ import { formatarReais, formatarTempoNaFila } from '../utils/formatar'
 
 const CATEGORIAS: Categoria[] = ['Áudio', 'Informática', 'Eletrônicos', 'Acessórios']
 
-// Cada ordenação é uma função que compara duas ofertas, do jeito que o
-// .sort() do JavaScript espera: número negativo = "a" vem antes de "b".
 const ORDENACOES = {
   'Maior desconto': (a: OfertaPendente, b: OfertaPendente) => b.descontoPercentual - a.descontoPercentual,
   'Menor preço': (a: OfertaPendente, b: OfertaPendente) => a.precoAtual - b.precoAtual,
@@ -19,16 +17,12 @@ const ORDENACOES = {
 }
 type Ordenacao = keyof typeof ORDENACOES
 
-// Página de produtos pendentes: a fila de ofertas esperando sua decisão.
 function Pendentes() {
   const [busca, setBusca] = useState('')
   const [categoria, setCategoria] = useState<Categoria | 'Todas'>('Todas')
   const [ordenacao, setOrdenacao] = useState<Ordenacao>('Maior desconto')
-  // Ids das linhas marcadas. Um Set é uma lista sem repetição.
   const [selecionados, setSelecionados] = useState<Set<number>>(new Set())
 
-  // A lista que aparece na tela é calculada a cada mudança: filtra pela
-  // busca e pela categoria, depois ordena. Não guardamos uma cópia filtrada.
   const termo = busca.trim().toLowerCase()
   const visiveis = ofertasPendentes
     .filter((o) => categoria === 'Todas' || o.categoria === categoria)
@@ -36,8 +30,6 @@ function Pendentes() {
     .sort(ORDENACOES[ordenacao])
 
   function alternarSelecao(id: number) {
-    // Criamos um Set novo em vez de mudar o antigo: é assim que o React
-    // percebe que o estado mudou e redesenha a tela.
     const novo = new Set(selecionados)
     if (novo.has(id)) novo.delete(id)
     else novo.add(id)
@@ -65,7 +57,6 @@ function Pendentes() {
         <Indicador rotulo="Recusados hoje" valor={resumoDeHoje.recusados} contexto="Fora do seu critério" Icone={CircleX} cor="vermelho" />
       </div>
 
-      {/* Barra de ferramentas: busca, filtro por categoria e ordenação. */}
       <div className="flex items-center gap-3">
         <label className="flex w-70 items-center gap-2 rounded-[10px] border border-borda bg-cartao px-3.5 py-2.5 focus-within:border-primaria">
           <Search size={15} className="text-texto-sec" aria-hidden />
@@ -170,7 +161,6 @@ function AcoesEmLote({ quantidade, aoDesmarcar }: { quantidade: number; aoDesmar
       <button type="button" onClick={aoDesmarcar} className="text-xs font-medium text-link hover:underline">
         Desmarcar todos
       </button>
-      {/* Aprovar e recusar de verdade chegam na Fase 3. */}
       <button
         type="button"
         disabled
@@ -252,9 +242,6 @@ function LinhaDaOferta({ oferta, marcada, aoMarcar }: PropsDaLinha) {
   )
 }
 
-// Caixinha de marcar no estilo do desenho (quadrado azul com ✓ quando marcada).
-// Por baixo é um <input type="checkbox"> de verdade, invisível, para funcionar
-// com teclado e leitores de tela.
 function CaixaDeSelecao({ marcada, aoMudar, rotulo }: { marcada: boolean; aoMudar: () => void; rotulo: string }) {
   return (
     <label className="relative flex size-4 cursor-pointer">

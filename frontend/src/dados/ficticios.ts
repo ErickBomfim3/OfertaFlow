@@ -1,13 +1,3 @@
-/*
-  DADOS FICTÍCIOS, só para ver as telas funcionando.
-
-  Nada aqui veio da Shopee nem do Telegram: os produtos, preços, descontos e
-  números foram copiados do desenho do Figma. Toda página que usar este
-  arquivo mostra a faixa "Dados fictícios" (componente AvisoDadosFicticios).
-
-  Na Fase 3 estes dados saem daqui e passam a vir do backend (banco de dados).
-*/
-
 export type StatusDaOferta = 'pendente' | 'aprovado' | 'publicado' | 'recusado'
 
 export type Categoria = 'Áudio' | 'Informática' | 'Eletrônicos' | 'Acessórios' | 'Casa'
@@ -31,9 +21,6 @@ export type Atividade = {
   horario: string
 }
 
-// Um envio ao Telegram. Só conta como "publicado" quando o Telegram confirma
-// (devolve o número da mensagem). Se o Telegram recusou, o envio fica como
-// "falha", com o motivo, e não entra no total de enviados.
 export type StatusDoEnvio = 'publicado' | 'falha'
 
 export type ErroDeEnvio = {
@@ -52,12 +39,10 @@ export type Envio = {
   precoOriginal: number
   precoAtual: number
   descontoPercentual: number
-  /** Data e hora da publicação (ou da última tentativa, se falhou), no formato ISO. */
   enviadoEm: string
   status: StatusDoEnvio
   canal: string
   linkShopee: string
-  /** Só existe quando o Telegram confirmou a publicação. */
   linkNoCanal?: string
   visualizacoes?: number
   erro?: ErroDeEnvio
@@ -105,9 +90,6 @@ export const atividadesRecentes: Atividade[] = [
   { id: 4, titulo: 'Carregador USB-C recusado', descricao: 'Removido da fila de aprovação', status: 'recusado', horario: '14:31' },
 ]
 
-// "Agora" de mentira, usado pelos filtros de período (Hoje, 7 dias...) da
-// página de enviados. Se usássemos a data real do computador, os exemplos
-// abaixo sumiriam do filtro "Hoje" a partir de amanhã.
 export const agoraFicticio = new Date('2026-12-05T15:00:00')
 
 export const resumoDeEnvios = { totalPublicados: 986, enviadosHoje: 12, aMaisQueOntem: 3, falhas: 3, aguardandoNovaTentativa: 2 }
@@ -128,8 +110,6 @@ export const envios: Envio[] = [
   { id: 48169, idShopee: '2349931', nome: 'Webcam Full HD 1080p', categoria: 'Informática', precoOriginal: 229.0, precoAtual: 149.9, descontoPercentual: 35, enviadoEm: '2026-12-04T18:12:00', status: 'publicado', canal: '@ofertaflow_ofertas', linkShopee: 'shopee.com.br/product/38291/2349931', linkNoCanal: 't.me/ofertaflow_ofertas/4806', visualizacoes: 3940 },
 ]
 
-// Motivos de recusa que o desenho mostra. Na Fase 3 você escolhe um deles
-// (ou nenhum, o motivo é opcional) ao recusar uma oferta.
 export type MotivoDeRecusa =
   | 'Desconto pouco atrativo'
   | 'Preço acima do histórico'
@@ -137,10 +117,7 @@ export type MotivoDeRecusa =
   | 'Fora do público do canal'
   | 'Produto duplicado'
 
-// Um produto recusado. Nunca é apagado: pode ser reavaliado e voltar para
-// os pendentes (só volta a ser publicado com uma nova aprovação).
 export type Recusado = {
-  /** Número da análise (a decisão de recusar). */
   id: number
   idShopee: string
   nome: string
@@ -180,11 +157,6 @@ export const recusados: Recusado[] = [
   { id: 31820, idShopee: '2362704', nome: 'Mousepad gamer XL', categoria: 'Informática', precoOriginal: 69.9, precoAtual: 49.9, descontoPercentual: 29, recusadoEm: '2026-12-04T15:03:00', motivo: 'Preço acima do histórico', linkShopee: 'shopee.com.br/product/41057/2362704' },
 ]
 
-// ---------- Estatísticas (últimos 30 dias) ----------
-// Os totais e os valores que aparecem no desenho batem com estes dados:
-// encontrados somam 1.140, publicados 861, aprovados 880 e recusados 236.
-// As porcentagens e os destaques da página são calculados a partir daqui.
-
 export const estatisticas = {
   encontrados: 1140,
   variacaoDeEncontrados: 6.2,
@@ -219,7 +191,6 @@ export const motivosDeRecusaEm30Dias: { motivo: MotivoDeRecusa; quantidade: numb
 
 export const FAIXAS_DE_HORARIO = ['08–10h', '10–12h', '12–14h', '14–16h', '16–18h', '18–20h', '20–22h', '22–24h']
 
-// Publicações por dia da semana e faixa de horário (uma coluna por faixa acima).
 export const publicacoesPorHorario: { dia: string; nomeCompleto: string; valores: number[] }[] = [
   { dia: 'Seg', nomeCompleto: 'Segunda-feira', valores: [8, 13, 20, 15, 14, 25, 22, 11] },
   { dia: 'Ter', nomeCompleto: 'Terça-feira', valores: [8, 12, 19, 15, 13, 24, 21, 11] },
@@ -230,24 +201,16 @@ export const publicacoesPorHorario: { dia: string; nomeCompleto: string; valores
   { dia: 'Dom', nomeCompleto: 'Domingo', valores: [6, 9, 14, 11, 10, 18, 16, 8] },
 ]
 
-// ---------- Configurações ----------
-// Valores de exemplo do desenho. Nada aqui é salvo: o botão "Salvar" chega
-// na Fase 3. As credenciais NUNCA vêm para o navegador; o que aparece na tela
-// é só a versão mascarada (ex.: "84 •••• •••• 19").
-
 export const TODAS_AS_CATEGORIAS = ['Áudio', 'Informática', 'Eletrônicos', 'Acessórios', 'Casa', 'Moda', 'Beleza', 'Esportes']
 
 export const configuracoesIniciais = {
-  // Telegram
   canal: '@ofertaflow_ofertas',
-  // Monitoramento
   intervaloDeBusca: '15 min',
   descontoMinimo: 25,
   precoMaximo: 1500,
   avaliacaoMinima: 4.5,
   categorias: ['Áudio', 'Informática', 'Eletrônicos', 'Acessórios', 'Casa'],
   ignorarRepetidos: true,
-  // Aprovação
   ordenarPorDesconto: true,
   exigirMotivo: true,
   destacarExpirando: true,
@@ -256,7 +219,6 @@ export const configuracoesIniciais = {
   avisarFalhas: true,
   avisarFilaCheia: true,
   resumoDiario: false,
-  // Conta e sistema
   tema: 'Escuro',
   encerrarPorInatividade: true,
 }

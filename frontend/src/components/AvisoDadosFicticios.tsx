@@ -1,7 +1,5 @@
 import { FlaskConical } from 'lucide-react'
 
-// Faixa que avisa que a página mostra dados de exemplo, e não dados reais.
-// Regra do projeto: nunca exibir dado inventado sem deixar isso claro.
 function AvisoDadosFicticios() {
   return (
     <div

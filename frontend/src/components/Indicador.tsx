@@ -3,7 +3,6 @@ import type { LucideIcon } from 'lucide-react'
 import { formatarNumero } from '../utils/formatar'
 import Cartao from './Cartao'
 
-// Cartão de número grande ("1.284 ofertas encontradas"), usado no topo das páginas.
 const CORES_DO_ICONE = {
   azul: 'bg-menu-ativo text-[#7cb0ff]',
   amarelo: 'bg-[#3a2f20] text-atencao',

@@ -1,6 +1,5 @@
 import type { StatusDaOferta } from '../dados/ficticios'
 
-// Etiqueta colorida com o status de uma oferta (Pendente, Aprovado...).
 const ESTILOS: Record<StatusDaOferta, { texto: string; classes: string }> = {
   pendente: { texto: 'Pendente', classes: 'bg-atencao-fundo text-atencao-texto' },
   aprovado: { texto: 'Aprovado', classes: 'bg-sucesso-fundo text-sucesso-texto' },
