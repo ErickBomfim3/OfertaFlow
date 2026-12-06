@@ -23,7 +23,7 @@ backend/
     auth/limite.py          # limite de tentativas erradas de login
     auth/dependencias.py    # exigir_login: protege as rotas administrativas
     database/connection.py  # conexão SQLAlchemy com o SQLite (liga as chaves estrangeiras, nomes das restrições)
-    models/                 # tabelas (SQLAlchemy): Product, Offer
+    models/                 # tabelas (SQLAlchemy): Product, Offer, Decision, Publication, CollectionRun
   migrations/               # migrações do Alembic (versions/ = uma migração por arquivo)
   alembic.ini               # configuração do Alembic
   scripts/                  # utilitários de linha de comando (ex.: gerar hash da senha)

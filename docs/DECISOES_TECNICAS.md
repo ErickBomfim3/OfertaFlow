@@ -283,3 +283,24 @@ que merecem registro:
   Alembic precisa saber o nome de cada restrição para isso. Sem nomes, mudanças futuras ficariam difíceis.
 - **`collection_run_id` fica para a etapa 3.3**, junto com a tabela `collection_runs`, porque uma chave
   estrangeira precisa que a tabela de destino exista.
+
+---
+
+## 2026-12-06: Fase 3, etapa 3.3: histórico, publicações (com Sub ID) e coletas
+
+**Decisão:** entram as tabelas `decisions`, `publications` e `collection_runs`, e a coluna
+`offers.collection_run_id`.
+
+- **`decisions` é só de escrita.** Cada ação (aprovar, recusar, recuperar, editar texto) vira uma linha nova; nada
+  é alterado nem apagado. O motivo de recusa só aceita os cinco motivos do painel e só existe quando a ação é
+  `recusada`.
+- **`publications` nasce agora, vazia até a Fase 4.** Assim a página Enviados já tem de onde ler, e as regras de
+  publicação ficam garantidas pelo banco desde o começo:
+  - `enviada` exige `telegram_message_id` e `published_at` (regra 2);
+  - no máximo uma publicação `enviada` por oferta (índice único parcial), contra publicar em dobro;
+  - preço, link e texto são copiados no momento do envio, para o histórico não mudar depois.
+- **Sub ID em cada publicação** (`sub_id`, único). É um código de rastreio que vai no link de afiliado de cada
+  mensagem. Combinado com o Erick em 2026-12-06: é o que vai permitir, no futuro, saber qual mensagem gerou cada
+  venda. Entra já agora para o banco nascer pronto para isso.
+- **`collection_runs`** registra cada execução da coleta (simulada na Fase 3, real a partir da Fase 5). O banco
+  garante que `products_processed` nunca passe de `products_found`.
