@@ -4,7 +4,8 @@ from alembic import context
 from sqlalchemy import create_engine
 
 from app.config import settings
-from app.database.connection import Base, ligar_chaves_estrangeiras
+from app.database.connection import ligar_chaves_estrangeiras
+from app.models import Base
 
 config = context.config
 

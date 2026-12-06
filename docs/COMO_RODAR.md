@@ -78,7 +78,7 @@ em qual migração o banco está, use `alembic current`.
 pytest
 ```
 
-O esperado é que todos passem (algo como `35 passed`). Se algum teste falhar, o pytest mostra qual e por quê.
+O esperado é que todos passem (algo como `59 passed`). Se algum teste falhar, o pytest mostra qual e por quê.
 
 **4.6. Subir o servidor:**
 

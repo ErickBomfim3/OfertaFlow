@@ -1,10 +1,15 @@
 import pytest
+from alembic import command
+from alembic.config import Config
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
 from app.auth.limite import limite_de_login
 from app.auth.senha import gerar_hash
 from app.config import settings
+from app.database.connection import ligar_chaves_estrangeiras
 from app.main import app
 
 EMAIL_DE_TESTE = "dono@exemplo.com"
@@ -24,3 +29,23 @@ def senha_configurada(monkeypatch):
 @pytest.fixture
 def client():
     return TestClient(app)
+
+
+def configuracao_do_alembic(url: str) -> Config:
+    config = Config("alembic.ini")
+    config.attributes["database_url"] = url
+    config.attributes["configurar_logs"] = False
+    return config
+
+
+@pytest.fixture
+def db(tmp_path):
+    url = f"sqlite:///{tmp_path / 'teste.db'}"
+    command.upgrade(configuracao_do_alembic(url), "head")
+
+    engine = create_engine(url)
+    ligar_chaves_estrangeiras(engine)
+    sessao = sessionmaker(bind=engine, autoflush=False)()
+    yield sessao
+    sessao.close()
+    engine.dispose()
