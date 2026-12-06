@@ -1,7 +1,7 @@
 # CENTRAL DE OFERTAS
 ## Documento Geral de Requisitos do Sistema
 
-**Versão:** 1.1 (roadmap revisado em 03/12/2026)  
+**Versão:** 1.2 (planos futuros registrados em 05/12/2026; roadmap revisado em 03/12/2026)  
 **Status:** Planejamento e desenvolvimento do MVP  
 **Nome do projeto:** Central de Ofertas  
 **Plataforma prioritária:** Shopee  
@@ -784,6 +784,8 @@ A arquitetura deverá permitir:
 
 Essas expansões não deverão comprometer a simplicidade do MVP.
 
+Os planos já conhecidos para depois do MVP (WhatsApp e novas lojas) estão na seção 14, em "Depois do MVP: planos futuros".
+
 ---
 
 # 14. ROADMAP DE DESENVOLVIMENTO
@@ -871,6 +873,51 @@ Se não houver acesso à API, continuar utilizando dados simulados.
 - Testar recuperação após falhas.
 - Preparar implantação.
 - Documentar operação.
+
+## Depois do MVP: planos futuros
+
+> Registrado em 05/12/2026, a pedido do proprietário. **Nada desta parte faz parte do MVP** e nada será desenvolvido antes de o MVP (Fases 1 a 8) estar pronto e de o proprietário pedir. Os detalhes técnicos de cada integração ainda **não foram pesquisados**: os itens abaixo são perguntas a responder, não fatos sobre as APIs.
+
+### Novo canal de distribuição: WhatsApp
+
+Objetivo: além do Telegram, permitir o envio das ofertas aprovadas para o WhatsApp.
+
+Regras que continuam valendo:
+
+- Nada é enviado sem aprovação explícita do proprietário no painel web.
+- Um envio só conta como "enviado" com confirmação da plataforma (o equivalente ao `message_id` do Telegram).
+- Sem envios duplicados em novas tentativas; falhas ficam registradas.
+- Respeitar os termos de uso e os limites do WhatsApp.
+
+A pesquisar antes de começar:
+
+- Qual forma oficial de envio automatizado o WhatsApp oferece e se ela permite publicar no tipo de destino desejado (grupo, canal ou lista de contatos).
+- Requisitos de cadastro, aprovação de conta e eventuais custos.
+- Regras sobre mensagens com links e de divulgação comercial.
+- Limites de envio.
+- Se a aprovação no painel deve permitir escolher em quais canais (Telegram, WhatsApp ou ambos) cada oferta será publicada.
+
+### Novas lojas: Mercado Livre, Amazon e AliExpress
+
+Objetivo: além da Shopee, descobrir ofertas e gerar links de afiliado dessas lojas, passando pelo mesmo fluxo (normalização, duplicatas, filtros, aprovação manual, publicação).
+
+Regras que continuam valendo:
+
+- Usar somente programas de afiliados e integrações oficiais e autorizadas de cada loja.
+- Nunca inventar preços, descontos, características, avaliações ou parâmetros de rastreamento.
+- Sem acesso real à API de uma loja, usar uma camada simulada claramente identificada.
+
+A pesquisar antes de começar, para cada loja:
+
+- Se existe programa de afiliados disponível para o proprietário e como entrar nele.
+- Se existe API oficial para buscar produtos e ofertas, e como pedir acesso.
+- Como os links de afiliado são gerados oficialmente.
+- Termos de uso, regras de divulgação e limites de uso.
+- Como identificar o mesmo produto vindo de lojas diferentes (por exemplo, para não publicar ofertas repetidas).
+
+### Impacto na arquitetura atual
+
+Nenhum código muda agora. A separação já prevista entre integrações (`backend/app/integrations/`) e regras de negócio é o que deve permitir, no futuro, adicionar uma pasta por loja (`integrations/mercadolivre`, por exemplo) e por canal (`integrations/whatsapp`) sem reescrever o resto do sistema.
 
 ---
 

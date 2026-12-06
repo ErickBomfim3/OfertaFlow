@@ -219,3 +219,24 @@ incorretos" e informa quantas tentativas restam antes do bloqueio, como no desen
 **"Manter conectado".** Sem marcar, o login vale 12 horas (`SESSION_MAX_AGE_HORAS`); marcando, 30 dias
 (`MANTER_CONECTADO_DIAS`). O prazo fica gravado na sessão (`expira_em`) e é conferido pelo backend a cada pedido.
 O cookie em si vive no máximo 30 dias no navegador.
+
+---
+
+## 2026-12-05: WhatsApp e novas lojas como planos futuros (requisitos v1.2)
+
+**Decisão:** registrar como planos para **depois do MVP** o envio das ofertas para o WhatsApp e as ofertas de
+Mercado Livre, Amazon e AliExpress. Foram para o `README.md` (tabela "Planos futuros") e para a seção 14 do
+`REQUISITOS_DO_SISTEMA.md` (agora versão 1.2).
+
+**Por quê:**
+
+- **Fora do MVP.** O foco continua sendo Shopee + Telegram. Colocar novas lojas e canais agora aumentaria muito o
+  trabalho antes de o fluxo principal funcionar de ponta a ponta.
+- **Só perguntas, sem detalhes de API.** Ainda não pesquisamos como cada loja e o WhatsApp funcionam para
+  afiliados e envio automatizado. Por isso o documento lista o que precisa ser pesquisado, em vez de afirmar coisas
+  que podem estar erradas ou mudar (regra de nunca inventar dados).
+- **As regras não mudam.** Aprovação manual no painel, confirmação de envio, sem duplicatas e só integrações
+  oficiais valem para qualquer loja ou canal novo.
+
+**Impacto:** nenhum código mudou. A separação entre integrações e regras de negócio, já prevista na arquitetura,
+é o que deve permitir adicionar lojas e canais depois.
