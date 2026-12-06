@@ -1,15 +1,8 @@
 from alembic import command
-from alembic.config import Config
 from sqlalchemy import create_engine, inspect, text
 
 from app.database.connection import ligar_chaves_estrangeiras
-
-
-def configuracao_do_alembic(url: str) -> Config:
-    config = Config("alembic.ini")
-    config.attributes["database_url"] = url
-    config.attributes["configurar_logs"] = False
-    return config
+from tests.conftest import configuracao_do_alembic
 
 
 def test_upgrade_head_roda_num_banco_vazio(tmp_path):
@@ -17,7 +10,24 @@ def test_upgrade_head_roda_num_banco_vazio(tmp_path):
 
     command.upgrade(configuracao_do_alembic(url), "head")
 
-    assert "alembic_version" in inspect(create_engine(url)).get_table_names()
+    assert {"alembic_version", "products", "offers"} <= set(inspect(create_engine(url)).get_table_names())
+
+
+def test_downgrade_desfaz_tudo(tmp_path):
+    url = f"sqlite:///{tmp_path / 'teste.db'}"
+    config = configuracao_do_alembic(url)
+
+    command.upgrade(config, "head")
+    command.downgrade(config, "base")
+
+    assert set(inspect(create_engine(url)).get_table_names()) == {"alembic_version"}
+
+
+def test_modelos_e_migracoes_estao_iguais(tmp_path):
+    config = configuracao_do_alembic(f"sqlite:///{tmp_path / 'teste.db'}")
+    command.upgrade(config, "head")
+
+    command.check(config)
 
 
 def test_chaves_estrangeiras_ficam_ligadas_no_sqlite(tmp_path):

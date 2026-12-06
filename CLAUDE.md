@@ -22,7 +22,8 @@ backend/
     auth/senha.py           # hash e conferência da senha do painel (Argon2)
     auth/limite.py          # limite de tentativas erradas de login
     auth/dependencias.py    # exigir_login: protege as rotas administrativas
-    database/connection.py  # conexão SQLAlchemy com o SQLite (liga as chaves estrangeiras)
+    database/connection.py  # conexão SQLAlchemy com o SQLite (liga as chaves estrangeiras, nomes das restrições)
+    models/                 # tabelas (SQLAlchemy): Product, Offer
   migrations/               # migrações do Alembic (versions/ = uma migração por arquivo)
   alembic.ini               # configuração do Alembic
   scripts/                  # utilitários de linha de comando (ex.: gerar hash da senha)

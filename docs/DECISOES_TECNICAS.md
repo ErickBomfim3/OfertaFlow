@@ -261,3 +261,25 @@ Mercado Livre, Amazon e AliExpress. Foram para o `README.md` (tabela "Planos fut
 
 - `render_as_batch=True`: o SQLite não altera colunas diretamente; o Alembic recria a tabela e copia os dados.
 - Chaves estrangeiras ligadas em toda conexão (`PRAGMA foreign_keys=ON`), porque o SQLite vem com elas desligadas.
+
+---
+
+## 2026-12-06: Fase 3, etapa 3.2: tabelas `products` e `offers`
+
+**Decisão:** as duas primeiras tabelas seguem a especificação coluna a coluna combinada para a Fase 3. Os pontos
+que merecem registro:
+
+- **Produto separado da oferta.** O produto é o que não muda (nome, foto, link); a oferta é um preço num momento,
+  com o status da sua decisão. Um produto pode ter várias ofertas.
+- **Dinheiro em centavos inteiros** (`current_price_cents = 6990` para R$ 69,90). Inteiros são exatos; números
+  com vírgula (`float`) acumulam erros de arredondamento.
+- **Desconto como `Numeric(5, 2)` lido como número comum.** Só serve para mostrar e ordenar, e é sempre calculado
+  pelo código (etapa 3.4), nunca digitado. O SQLite não tem um tipo decimal exato de verdade.
+- **Regras garantidas pelo próprio banco** (restrições `CHECK`, `UNIQUE` e chave estrangeira): status e fontes só
+  com valores conhecidos, preços positivos, links com `https://`, link de afiliado só quando `affiliate_status`
+  for `convertido`, produto não duplicado por fonte + id externo nem por URL normalizada, e produto com ofertas
+  não pode ser apagado.
+- **Nomes fixos para as restrições** (`naming_convention` no `Base`). O SQLite só altera tabelas recriando-as, e o
+  Alembic precisa saber o nome de cada restrição para isso. Sem nomes, mudanças futuras ficariam difíceis.
+- **`collection_run_id` fica para a etapa 3.3**, junto com a tabela `collection_runs`, porque uma chave
+  estrangeira precisa que a tabela de destino exista.
