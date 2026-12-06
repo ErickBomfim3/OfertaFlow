@@ -63,15 +63,24 @@ Quando estiver ativo, aparece `(.venv)` no começo da linha do terminal.
 pip install -r requirements.txt
 ```
 
-**4.4. Rodar os testes:**
+**4.4. Criar ou atualizar o banco de dados** (na primeira vez e sempre que baixar código novo):
+
+```bash
+alembic upgrade head
+```
+
+O Alembic aplica, em ordem, as migrações que ainda faltam no seu banco (`backend/central_de_ofertas.db`). Para ver
+em qual migração o banco está, use `alembic current`.
+
+**4.5. Rodar os testes:**
 
 ```bash
 pytest
 ```
 
-O esperado é que todos passem (algo como `32 passed`). Se algum teste falhar, o pytest mostra qual e por quê.
+O esperado é que todos passem (algo como `35 passed`). Se algum teste falhar, o pytest mostra qual e por quê.
 
-**4.5. Subir o servidor:**
+**4.6. Subir o servidor:**
 
 ```bash
 uvicorn app.main:app --reload
@@ -86,7 +95,7 @@ Para parar o servidor: `Ctrl + C` no terminal.
 
 O banco de dados SQLite é criado sozinho em `backend/central_de_ofertas.db` quando for usado.
 
-**4.6. Criar o acesso ao painel** (só na primeira vez, ou para trocar a senha):
+**4.7. Criar o acesso ao painel** (só na primeira vez, ou para trocar a senha):
 
 Coloque no `.env` o e-mail que você vai usar para entrar: `ADMIN_EMAIL=voce@exemplo.com`.
 
@@ -110,7 +119,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 Sem o `ADMIN_EMAIL` ou o `ADMIN_PASSWORD_HASH`, ninguém consegue entrar no painel (nem com a senha certa). Sem o
 `SESSION_SECRET`, o login funciona, mas você é deslogado sempre que o servidor reinicia.
 
-**4.7. Testar o login pela documentação da API:**
+**4.8. Testar o login pela documentação da API:**
 
 Com o servidor rodando, abra http://127.0.0.1:8000/docs e use as rotas do grupo **login**:
 
@@ -133,10 +142,10 @@ npm install        # na primeira vez e sempre que o package.json mudar
 npm run dev
 ```
 
-**Deixe o backend rodando** (passo 4.5) num terminal: o frontend repassa para ele todo endereço que começa
+**Deixe o backend rodando** (passo 4.6) num terminal: o frontend repassa para ele todo endereço que começa
 com `/api` (configurado em `frontend/vite.config.ts`).
 
-Abra http://localhost:5173. Aparece a tela de login: entre com o `ADMIN_EMAIL` e a senha do passo 4.6. Depois do
+Abra http://localhost:5173. Aparece a tela de login: entre com o `ADMIN_EMAIL` e a senha do passo 4.7. Depois do
 login vem o Dashboard, com a barra lateral do OfertaFlow. Para sair, use o ícone ao lado de "Administrador".
 Se o backend não estiver rodando, a tela de login avisa que não conseguiu falar com o servidor.
 Cada página tem seu endereço: experimente http://localhost:5173/pendentes ou http://localhost:5173/configuracoes.
