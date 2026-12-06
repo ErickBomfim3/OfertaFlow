@@ -1,7 +1,7 @@
 # CENTRAL DE OFERTAS
 ## Documento Geral de Requisitos do Sistema
 
-**Versão:** 1.2 (planos futuros registrados em 05/12/2026; roadmap revisado em 03/12/2026)  
+**Versão:** 1.3 (métricas de vendas como plano futuro em 06/12/2026; planos futuros registrados em 05/12/2026; roadmap revisado em 03/12/2026)  
 **Status:** Planejamento e desenvolvimento do MVP  
 **Nome do projeto:** Central de Ofertas  
 **Plataforma prioritária:** Shopee  
@@ -784,7 +784,7 @@ A arquitetura deverá permitir:
 
 Essas expansões não deverão comprometer a simplicidade do MVP.
 
-Os planos já conhecidos para depois do MVP (WhatsApp e novas lojas) estão na seção 14, em "Depois do MVP: planos futuros".
+Os planos já conhecidos para depois do MVP (WhatsApp, novas lojas e métricas de vendas) estão na seção 14, em "Depois do MVP: planos futuros".
 
 ---
 
@@ -914,6 +914,45 @@ A pesquisar antes de começar, para cada loja:
 - Como os links de afiliado são gerados oficialmente.
 - Termos de uso, regras de divulgação e limites de uso.
 - Como identificar o mesmo produto vindo de lojas diferentes (por exemplo, para não publicar ofertas repetidas).
+
+### Métricas de vendas e comissões por plataforma
+
+> Registrado em 06/12/2026, a pedido do proprietário. Entra **depois da Fase 5** (integração Shopee), porque depende de acesso real às APIs de afiliados. Para as outras lojas, depende também de elas entrarem no sistema.
+
+Objetivo: mostrar, num só lugar (a página de Estatísticas), quantas vendas e quanta comissão os links publicados geraram, separado por loja (plataforma) e, quando a loja permitir, por link ou por publicação.
+
+Métricas previstas:
+
+- Pedidos (quantidade) e valor vendido, por período.
+- Comissão estimada e comissão confirmada/paga, separadas, porque as lojas costumam confirmar depois (cancelamentos e devoluções mudam o valor).
+- Comparação entre plataformas (Shopee, Mercado Livre, Amazon, AliExpress).
+- Quando possível, vendas por oferta publicada, para saber quais produtos e horários funcionam melhor.
+
+Regras:
+
+- **Nunca inventar números.** Só mostrar o que a loja informou, com a data da última atualização e a origem do dado. Sem estimativas preenchendo lacunas.
+- Deixar claro na tela quando os dados estão atrasados, incompletos ou ainda não confirmados pela loja.
+- Ligar uma venda a um link/publicação só quando a loja devolver um identificador que permita isso (por exemplo, um sub ID/tracking ID colocado no link). Se não houver, a venda aparece só no total da plataforma.
+- Usar apenas APIs e relatórios oficiais. Credenciais nas variáveis de ambiente/configurações protegidas, como as demais.
+- Dados sem acesso real à API: camada simulada claramente identificada, como no resto do sistema.
+
+Como cada loja provavelmente fornece os dados (a confirmar quando houver acesso; nada disso foi testado):
+
+| Loja | Forma provável | Observação |
+|---|---|---|
+| Shopee | Relatório de conversões da Open API de afiliados | Depende da liberação do acesso à API (pedido feito em 03/12/2026). Sub IDs no link podem permitir saber qual publicação gerou a venda. |
+| AliExpress | API de afiliados (consulta de pedidos) | Exige cadastro no portal de afiliados e app aprovado. |
+| Amazon | Relatórios do painel do Associados | Não há confirmação de API de relatórios para o Brasil; provavelmente importação manual de arquivo. Tracking IDs diferentes podem separar canais. |
+| Mercado Livre | Painel de métricas do afiliado | Não há confirmação de API para afiliados; provavelmente importação manual de arquivo. |
+
+A pesquisar antes de começar:
+
+- Campos exatos de cada relatório (pedido, valor, comissão, status, sub ID) e com que atraso os dados chegam.
+- Limites de uso das APIs e se é permitido guardar os dados no banco.
+- Formato dos arquivos exportados por Amazon e Mercado Livre, para a importação manual.
+- Como tratar cancelamentos e devoluções (atualizar a venda já registrada, sem duplicar).
+
+Impacto na arquitetura: uma tabela nova de vendas/conversões (por exemplo, `sales`), ligada à loja e, quando possível, à publicação. A coleta fica em `backend/app/integrations/<loja>/`, como as demais integrações, e o agendamento usa o mesmo APScheduler das coletas.
 
 ### Impacto na arquitetura atual
 
