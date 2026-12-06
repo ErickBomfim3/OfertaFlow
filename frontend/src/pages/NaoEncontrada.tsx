@@ -2,7 +2,6 @@ import { Link } from 'react-router'
 
 import CabecalhoDaPagina from '../components/CabecalhoDaPagina'
 
-// Mostrada quando o endereço digitado não corresponde a nenhuma página.
 function NaoEncontrada() {
   return (
     <>

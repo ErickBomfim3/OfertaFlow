@@ -15,7 +15,6 @@ import { NavLink, Outlet, useNavigate } from 'react-router'
 
 import { sair } from '../api/auth'
 
-// Itens do menu lateral: endereço, texto e ícone de cada página.
 type ItemDoMenu = { para: string; texto: string; Icone: LucideIcon }
 
 const MENU: ItemDoMenu[] = [
@@ -27,8 +26,6 @@ const MENU: ItemDoMenu[] = [
   { para: '/configuracoes', texto: 'Configurações', Icone: Settings },
 ]
 
-// Estrutura comum a todas as páginas do painel: barra lateral fixa à
-// esquerda e, à direita, o conteúdo da página atual (o <Outlet />).
 function Layout() {
   const navigate = useNavigate()
 
@@ -50,7 +47,6 @@ function Layout() {
             <NavLink
               key={para}
               to={para}
-              // "end" faz o "/" só ficar ativo no Dashboard, e não em toda página.
               end={para === '/'}
               className={({ isActive }) =>
                 'flex items-center gap-2.5 rounded-lg p-3 text-[13px] transition-colors ' +
@@ -102,7 +98,6 @@ function Layout() {
   )
 }
 
-// Logotipo: o raio num quadrado azul e o nome do produto.
 export function Marca() {
   return (
     <div className="flex items-center gap-2.5 pl-2">

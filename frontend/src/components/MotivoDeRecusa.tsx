@@ -1,6 +1,5 @@
 import { Ban } from 'lucide-react'
 
-// Etiqueta cinza com o ícone "proibido" e o motivo da recusa.
 function MotivoDeRecusa({ motivo, grande = false }: { motivo: string; grande?: boolean }) {
   return (
     <span

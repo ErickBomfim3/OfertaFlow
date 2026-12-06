@@ -15,16 +15,12 @@ import {
   StatusDeConexao,
 } from './Pecas'
 
-// O conteúdo de cada aba das Configurações. Todas recebem os valores atuais
-// e a função "mudar", que altera um valor só na tela (nada é salvo ainda).
 export type PropsDaSecao = {
   config: Configuracoes
   mudar: <K extends keyof Configuracoes>(chave: K, valor: Configuracoes[K]) => void
 }
 
 const { shopee, telegram } = integracoesDetalhadas
-
-// ---------- Shopee ----------
 
 export function SecaoShopee() {
   return (
@@ -66,8 +62,6 @@ export function SecaoShopee() {
   )
 }
 
-// ---------- Telegram ----------
-
 export function SecaoTelegram({ config, mudar }: PropsDaSecao) {
   return (
     <SecaoDeConfiguracao
@@ -105,8 +99,6 @@ export function SecaoTelegram({ config, mudar }: PropsDaSecao) {
   )
 }
 
-// ---------- Monitoramento ----------
-
 const INTERVALOS = ['5 min', '15 min', '30 min', '1 hora']
 
 export function SecaoMonitoramento({ config, mudar }: PropsDaSecao) {
@@ -131,7 +123,6 @@ export function SecaoMonitoramento({ config, mudar }: PropsDaSecao) {
         <div className="flex flex-1 flex-col gap-1.5">
           <span className="text-xs font-medium text-rotulo">Desconto mínimo desejado</span>
           <div className="flex items-center gap-3">
-            {/* Controle deslizante: um <input type="range"> com a cor do desenho. */}
             <input
               type="range"
               min={0}
@@ -204,8 +195,6 @@ export function SecaoMonitoramento({ config, mudar }: PropsDaSecao) {
   )
 }
 
-// ---------- Aprovação ----------
-
 export function SecaoAprovacao({ config, mudar }: PropsDaSecao) {
   return (
     <SecaoDeConfiguracao
@@ -214,8 +203,6 @@ export function SecaoAprovacao({ config, mudar }: PropsDaSecao) {
       titulo="Aprovação de produtos"
       descricao="Preferências de revisão e notificações internas."
     >
-      {/* Regra principal do projeto: este interruptor fica sempre ligado e
-          bloqueado. Não existe estado no código que o desligue. */}
       <div className="flex items-center gap-3.5 rounded-[10px] border border-[#24406b] bg-cartao-interno p-4">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-sucesso-fundo text-sucesso">
           <ShieldCheck size={18} aria-hidden />
@@ -251,8 +238,6 @@ export function SecaoAprovacao({ config, mudar }: PropsDaSecao) {
   )
 }
 
-// ---------- Conta e sistema ----------
-
 export function SecaoConta({ config, mudar }: PropsDaSecao) {
   return (
     <SecaoDeConfiguracao
@@ -277,9 +262,6 @@ export function SecaoConta({ config, mudar }: PropsDaSecao) {
         </div>
       </div>
 
-      {/* O e-mail e a senha do login ficam no .env do servidor (ADMIN_EMAIL e
-          ADMIN_PASSWORD_HASH). Trocar pela tela exigiria guardar no banco,
-          o que chega numa fase futura. Então aqui explicamos como trocar. */}
       <Mensagem tipo="info" Icone={KeyRound} titulo="E-mail e senha ficam no servidor">
         O e-mail de login é o ADMIN_EMAIL do arquivo .env. Para trocar a senha, gere um novo hash com
         <code className="mx-1 rounded bg-campo px-1 py-0.5 text-[11px]">python scripts/gerar_hash_senha.py</code>

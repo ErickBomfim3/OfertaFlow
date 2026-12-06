@@ -6,9 +6,6 @@ import { formatarData, formatarHora, formatarNumero, formatarReais } from '../ut
 import PainelLateral, { BotaoDesativado, CaixaDePreco, LinhaDeInformacao } from './PainelLateral'
 import StatusDeEnvio from './StatusDeEnvio'
 
-// Monta o texto que vai (ou foi) para o Telegram, só com dados da oferta.
-// É o modelo fixo do desenho. O modelo de verdade vai morar no backend
-// (Fase 4); aqui serve para mostrar como a mensagem fica.
 function mensagemDoTelegram(envio: Envio): string {
   return [
     'OFERTA RELÂMPAGO NA SHOPEE',
@@ -22,7 +19,6 @@ function mensagemDoTelegram(envio: Envio): string {
   ].join('\n')
 }
 
-// Conteúdo do painel lateral de um envio (publicado ou com falha).
 function DetalhesDoEnvio({ envio, aoFechar }: { envio: Envio; aoFechar: () => void }) {
   const [copiado, setCopiado] = useState(false)
   const mensagem = mensagemDoTelegram(envio)
@@ -35,8 +31,6 @@ function DetalhesDoEnvio({ envio, aoFechar }: { envio: Envio; aoFechar: () => vo
     setTimeout(() => setCopiado(false), 2000)
   }
 
-  // Ações desativadas por enquanto: os links são de exemplo e reenviar ao
-  // Telegram só existe a partir da Fase 4.
   const rodape = (
     <>
       {publicado ? (

@@ -2,9 +2,6 @@ import type { LucideIcon } from 'lucide-react'
 import { ChevronDown, Search } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-// Peças da barra de filtros, usadas em Enviados e Recusados.
-
-// Botões lado a lado em que só um fica ativo (período e ordenação).
 type PropsDoGrupo<T extends string> = { rotulo: string; opcoes: T[]; valor: T; aoEscolher: (opcao: T) => void }
 
 export function GrupoDeOpcoes<T extends string>({ rotulo, opcoes, valor, aoEscolher }: PropsDoGrupo<T>) {
@@ -28,8 +25,6 @@ export function GrupoDeOpcoes<T extends string>({ rotulo, opcoes, valor, aoEscol
   )
 }
 
-// Caixa "Categoria: Todas ▾" do desenho. Por baixo é um <select> comum,
-// com a seta do navegador escondida e a seta do Lucide no lugar.
 type PropsDoSeletor = {
   Icone: LucideIcon
   rotulo: string
@@ -56,7 +51,6 @@ export function Seletor({ Icone, rotulo, valor, aoMudar, children }: PropsDoSele
   )
 }
 
-// Campo de busca com a lupa.
 export function CampoDeBusca({ valor, aoMudar, texto }: { valor: string; aoMudar: (valor: string) => void; texto: string }) {
   return (
     <label className="flex w-56 min-w-0 shrink items-center gap-2 rounded-[10px] border border-borda bg-cartao px-3.5 py-2.5 focus-within:border-primaria">

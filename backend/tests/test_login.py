@@ -1,5 +1,3 @@
-"""Testes das rotas de login: /api/auth/login, /logout e /me."""
-
 import time
 
 from fastapi.testclient import TestClient
@@ -53,7 +51,6 @@ def test_email_errado_e_recusado_com_a_mesma_mensagem(client):
     errada_senha = entrar(client, senha="senha-errada")
 
     assert errado_email.status_code == 401
-    # A mensagem não revela qual dos dois estava errado.
     assert errado_email.json()["detail"]["mensagem"] == errada_senha.json()["detail"]["mensagem"]
 
 
@@ -62,7 +59,7 @@ def test_cookie_de_sessao_e_httponly_e_samesite(client):
     cookie = resposta.headers["set-cookie"].lower()
 
     assert cookie.startswith("sessao_painel=")
-    assert "httponly" in cookie  # o JavaScript da página não consegue ler
+    assert "httponly" in cookie
     assert "samesite=lax" in cookie
 
 
@@ -84,8 +81,6 @@ def test_logout_encerra_a_sessao(client):
 def test_cookie_alterado_e_ignorado(client):
     entrar(client)
     valor = client.cookies.get("sessao_painel")
-    # Simula alguém mexendo no cookie: troca o primeiro caractere, que faz
-    # parte dos dados assinados. Um navegador novo recebe só o cookie alterado.
     alterado = ("f" if valor[0] != "f" else "g") + valor[1:]
     outro = TestClient(app, cookies={"sessao_painel": alterado})
     sem_mexer = TestClient(app, cookies={"sessao_painel": valor})
@@ -98,7 +93,6 @@ def test_login_expira_depois_do_prazo(client, monkeypatch):
     entrar(client)
     assert client.get("/api/auth/me").json() == {"logado": True}
 
-    # Avança o relógio 12 horas e 1 segundo, em vez de esperar de verdade.
     agora = time.time()
     monkeypatch.setattr(time, "time", lambda: agora + 12 * 60 * 60 + 1)
 
@@ -109,10 +103,10 @@ def test_manter_conectado_dura_mais(client, monkeypatch):
     entrar(client, manter_conectado=True)
 
     agora = time.time()
-    monkeypatch.setattr(time, "time", lambda: agora + 13 * 60 * 60)  # 13 horas depois
+    monkeypatch.setattr(time, "time", lambda: agora + 13 * 60 * 60)
     assert client.get("/api/auth/me").json() == {"logado": True}
 
-    monkeypatch.setattr(time, "time", lambda: agora + 31 * 24 * 60 * 60)  # 31 dias depois
+    monkeypatch.setattr(time, "time", lambda: agora + 31 * 24 * 60 * 60)
     assert client.get("/api/auth/me").json() == {"logado": False}
 
 
@@ -130,7 +124,6 @@ def test_muitas_tentativas_erradas_bloqueiam_o_login(client):
     for _ in range(MAX_TENTATIVAS):
         assert entrar(client, senha="senha-errada").status_code == 401
 
-    # Bloqueado: nem a senha certa entra agora.
     resposta = entrar(client)
 
     assert resposta.status_code == 429
@@ -145,7 +138,6 @@ def test_login_certo_zera_as_tentativas_erradas(client):
 
     assert entrar(client).status_code == 200
 
-    # A contagem recomeçou: mais uma senha errada não bloqueia.
     assert entrar(client, senha="senha-errada").status_code == 401
     assert entrar(client).status_code == 200
 

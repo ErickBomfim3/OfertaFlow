@@ -6,8 +6,6 @@ import { useNavigate } from 'react-router'
 import { entrar, type ErroDeLogin } from '../api/auth'
 import { Marca } from '../components/Layout'
 
-// Tela de login, em duas metades (como no desenho): à esquerda a
-// apresentação do OfertaFlow, à direita o formulário.
 function Login() {
   return (
     <div className="flex min-h-screen">
@@ -19,8 +17,6 @@ function Login() {
   )
 }
 
-// ---------- Formulário ----------
-
 function FormularioDeLogin() {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
@@ -31,17 +27,16 @@ function FormularioDeLogin() {
   const [mostrarAjudaSenha, setMostrarAjudaSenha] = useState(false)
 
   async function aoEnviar(evento: FormEvent) {
-    // Sem isto, o navegador recarregaria a página ao enviar o formulário.
     evento.preventDefault()
     setEnviando(true)
     const resultado = await entrar(email, senha, manterConectado)
     setEnviando(false)
 
     if (resultado === null) {
-      navigate('/', { replace: true }) // deu certo: vai para o Dashboard
+      navigate('/', { replace: true })
     } else {
       setErro(resultado)
-      setSenha('') // limpa a senha errada
+      setSenha('')
     }
   }
 
@@ -150,7 +145,6 @@ function MensagemDeErro({ erro }: { erro: ErroDeLogin }) {
         <p className="text-[13px] font-semibold text-erro-texto">Não foi possível entrar</p>
         <p className="text-xs text-rotulo">
           {mensagem}
-          {/* Só avisa das tentativas quando sobram poucas (e não está bloqueado). */}
           {tentativasRestantes !== null && tentativasRestantes > 0 && tentativasRestantes <= 3 && (
             <>
               {' '}
@@ -164,8 +158,6 @@ function MensagemDeErro({ erro }: { erro: ErroDeLogin }) {
   )
 }
 
-// ---------- Apresentação (metade esquerda) ----------
-
 type Beneficio = { titulo: string; descricao: string; Icone: LucideIcon; cor: string }
 
 const BENEFICIOS: Beneficio[] = [
@@ -177,7 +169,6 @@ const BENEFICIOS: Beneficio[] = [
 function Apresentacao() {
   return (
     <aside className="relative flex w-1/2 flex-col justify-between overflow-hidden border-r border-borda bg-lateral px-16 pt-12 pb-10">
-      {/* Brilho azul desfocado de fundo, só decoração. */}
       <div className="pointer-events-none absolute -top-40 -left-40 size-130 rounded-full bg-primaria/14 blur-[160px]" />
 
       <div className="relative">
@@ -218,7 +209,6 @@ function Apresentacao() {
   )
 }
 
-// Ilustração de como é a fila de aprovação. É um exemplo fixo, não um dado real.
 function PreviaDaFila() {
   return (
     <div className="mt-2 flex w-97.5 flex-col gap-3 rounded-xl border border-borda-destaque bg-cartao p-4 shadow-2xl" aria-hidden>

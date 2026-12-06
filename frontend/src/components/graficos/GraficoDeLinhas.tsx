@@ -1,12 +1,6 @@
-// Gráfico de linhas em SVG, feito à mão (sem biblioteca).
-// Cada série vira uma <polyline> que liga os pontos. A primeira série ganha
-// também uma área pintada embaixo, com um degradê que some para baixo.
-
 type Serie = { nome: string; cor: string; valores: number[] }
 type Props = { rotulos: string[]; series: Serie[]; maximo: number; passo: number; descricao: string }
 
-// Tamanho do desenho em "unidades do SVG". O navegador estica tudo por igual
-// para caber na largura do cartão (viewBox).
 const LARGURA = 700
 const ALTURA = 270
 const MARGEM = { esquerda: 34, direita: 28, topo: 20, base: 26 }
@@ -14,8 +8,6 @@ const AREA_L = LARGURA - MARGEM.esquerda - MARGEM.direita
 const AREA_A = ALTURA - MARGEM.topo - MARGEM.base
 
 function GraficoDeLinhas({ rotulos, series, maximo, passo, descricao }: Props) {
-  // Converte "posição na lista" e "valor" em coordenadas x e y do desenho.
-  // No SVG o y cresce para baixo, por isso o "ALTURA - ...".
   const x = (i: number) => MARGEM.esquerda + (i * AREA_L) / (rotulos.length - 1)
   const y = (valor: number) => MARGEM.topo + AREA_A - (valor / maximo) * AREA_A
   const linhasDaGrade = Array.from({ length: maximo / passo + 1 }, (_, i) => i * passo)
@@ -58,7 +50,6 @@ function GraficoDeLinhas({ rotulos, series, maximo, passo, descricao }: Props) {
             {serie.valores.map((v, i) => (
               <circle key={i} cx={x(i)} cy={y(v)} r="4.5" fill={serie.cor} stroke="#172033" strokeWidth="2" />
             ))}
-            {/* Escreve o valor só no pico e no último ponto, como no desenho. */}
             {[...new Set([pico, ultimo])].map((i) => (
               <text key={i} x={x(i)} y={y(serie.valores[i]) - 10} textAnchor="middle" fontSize="10" fontWeight="600" fill="#f3f6fc">
                 {serie.valores[i]}

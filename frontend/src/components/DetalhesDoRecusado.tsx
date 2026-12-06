@@ -5,12 +5,9 @@ import { formatarData, formatarHora } from '../utils/formatar'
 import MotivoDeRecusa from './MotivoDeRecusa'
 import PainelLateral, { BotaoDesativado, CaixaDePreco, LinhaDeInformacao } from './PainelLateral'
 
-// Conteúdo do painel lateral de um produto recusado.
 function DetalhesDoRecusado({ produto, aoFechar }: { produto: Recusado; aoFechar: () => void }) {
   const rodape = (
     <>
-      {/* "Reavaliar" vai mandar o produto de volta para os pendentes. Precisa
-          do banco de dados, que chega na Fase 3. */}
       <BotaoDesativado principal Icone={RotateCcw} texto="Reavaliar produto" dica="Disponível na Fase 3" />
       <BotaoDesativado Icone={ExternalLink} texto="Abrir na Shopee" dica="Disponível quando houver ofertas reais (Fase 5)" />
     </>
@@ -49,7 +46,6 @@ function DetalhesDoRecusado({ produto, aoFechar }: { produto: Recusado; aoFechar
       <dl className="text-xs">
         <LinhaDeInformacao rotulo="Categoria" valor={produto.categoria} />
         <LinhaDeInformacao rotulo="Data da recusa" valor={`${formatarData(produto.recusadoEm)} às ${formatarHora(produto.recusadoEm)}`} />
-        {/* Só existe um usuário no painel, então quem recusa é sempre o administrador. */}
         <LinhaDeInformacao rotulo="Recusado por" valor="Administrador" />
         <LinhaDeInformacao rotulo="Link original da Shopee" valor={produto.linkShopee} link />
       </dl>

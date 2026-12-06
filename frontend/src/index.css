@@ -1,20 +1,15 @@
 @import "@fontsource-variable/inter";
 @import "tailwindcss";
 
-/*
-  Cores e fonte do desenho do painel (Figma). Cada "--color-nome" vira uma
-  classe do Tailwind: bg-cartao, text-texto-sec, border-borda etc.
-  Assim, se uma cor mudar no desenho, trocamos só aqui.
-*/
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-fundo: #0b1120;          /* fundo da página */
-  --color-lateral: #111827;        /* barra lateral */
-  --color-cartao: #172033;         /* cartões */
-  --color-cartao-interno: #111b2d; /* cartão dentro de cartão */
-  --color-campo: #10192b;          /* campos de formulário */
-  --color-aviso-lateral: #151f32;  /* cartão "Você está no controle" */
+  --color-fundo: #0b1120;
+  --color-lateral: #111827;
+  --color-cartao: #172033;
+  --color-cartao-interno: #111b2d;
+  --color-campo: #10192b;
+  --color-aviso-lateral: #151f32;
   --color-borda: #263247;
   --color-borda-destaque: #354b6b;
 
@@ -23,9 +18,9 @@
   --color-menu-ativo: #1b3155;
   --color-menu-ativo-texto: #91bdff;
 
-  --color-texto: #f3f6fc;          /* texto principal */
-  --color-texto-sec: #9aaac1;      /* texto secundário */
-  --color-rotulo: #c3cddb;         /* rótulos de campos */
+  --color-texto: #f3f6fc;
+  --color-texto-sec: #9aaac1;
+  --color-rotulo: #c3cddb;
   --color-apagado: #6b7a93;
 
   --color-sucesso: #10b981;

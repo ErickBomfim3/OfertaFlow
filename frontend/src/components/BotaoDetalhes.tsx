@@ -1,7 +1,5 @@
 import { Eye } from 'lucide-react'
 
-// "Botão / Detalhes" do desenho: abre o painel lateral de uma linha da lista.
-// Fica destacado enquanto o painel daquela linha está aberto.
 function BotaoDetalhes({ nome, aberto, aoAbrir }: { nome: string; aberto: boolean; aoAbrir: () => void }) {
   return (
     <button

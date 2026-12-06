@@ -4,13 +4,9 @@ import { type ReactNode, useEffect } from 'react'
 
 import { formatarReais } from '../utils/formatar'
 
-// Painel que desliza da direita, por cima da página (detalhes de um envio ou
-// de um produto recusado). Fecha no X, no Esc ou clicando fora dele.
 type Props = { titulo: string; subtitulo: string; aoFechar: () => void; children: ReactNode; rodape: ReactNode }
 
 function PainelLateral({ titulo, subtitulo, aoFechar, children, rodape }: Props) {
-  // Fecha com a tecla Esc. O useEffect liga o "ouvinte" de teclado quando o
-  // painel abre e o desliga (return) quando ele fecha.
   useEffect(() => {
     function aoApertarTecla(evento: KeyboardEvent) {
       if (evento.key === 'Escape') aoFechar()
@@ -21,7 +17,6 @@ function PainelLateral({ titulo, subtitulo, aoFechar, children, rodape }: Props)
 
   return (
     <div className="fixed inset-0 z-20 flex justify-end">
-      {/* Fundo escurecido: clicar nele fecha o painel. */}
       <div className="absolute inset-0 bg-[#05080f]/55" onClick={aoFechar} aria-hidden />
 
       <aside
@@ -56,7 +51,6 @@ function PainelLateral({ titulo, subtitulo, aoFechar, children, rodape }: Props)
   )
 }
 
-// Caixa com o preço grande, o desconto e quanto se economiza.
 export function CaixaDePreco({ precoOriginal, precoAtual, desconto }: { precoOriginal: number; precoAtual: number; desconto: number }) {
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-borda bg-cartao p-4">
@@ -75,13 +69,10 @@ export function CaixaDePreco({ precoOriginal, precoAtual, desconto }: { precoOri
   )
 }
 
-// Uma linha "rótulo ........ valor". Vai dentro de um <dl>.
 export function LinhaDeInformacao({ rotulo, valor, link = false }: { rotulo: string; valor: string; link?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-4 border-b border-borda py-2.5 last:border-b-0">
       <dt className="text-texto-sec">{rotulo}</dt>
-      {/* Links de exemplo aparecem como texto (não clicável) para não levar a
-          um produto ou canal de verdade por engano. */}
       <dd className={`flex items-center gap-1.5 font-medium ${link ? 'text-link' : ''}`}>
         {valor}
         {link && <ExternalLink size={13} aria-hidden />}
@@ -90,7 +81,6 @@ export function LinhaDeInformacao({ rotulo, valor, link = false }: { rotulo: str
   )
 }
 
-// Botão do rodapé do painel que ainda não funciona (mostra a dica ao passar o mouse).
 type PropsDoBotao = { Icone: LucideIcon; texto: string; dica: string; principal?: boolean }
 
 export function BotaoDesativado({ Icone, texto, dica, principal = false }: PropsDoBotao) {

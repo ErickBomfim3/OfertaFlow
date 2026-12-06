@@ -1,6 +1,3 @@
-// Gráfico de barras agrupadas em SVG: para cada intervalo, uma barra de cada
-// série, lado a lado, com o valor escrito em cima.
-
 type Serie = { nome: string; cor: string; valores: number[] }
 type Props = { rotulos: string[]; series: Serie[]; maximo: number; passo: number; descricao: string }
 
@@ -14,7 +11,6 @@ const ESPACO_ENTRE_BARRAS = 6
 
 function GraficoDeBarras({ rotulos, series, maximo, passo, descricao }: Props) {
   const larguraDoGrupo = AREA_L / rotulos.length
-  // Centro de cada grupo de barras.
   const centro = (i: number) => MARGEM.esquerda + larguraDoGrupo * (i + 0.5)
   const y = (valor: number) => MARGEM.topo + AREA_A - (valor / maximo) * AREA_A
   const larguraDasBarras = series.length * LARGURA_DA_BARRA + (series.length - 1) * ESPACO_ENTRE_BARRAS

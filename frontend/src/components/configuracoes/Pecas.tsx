@@ -2,12 +2,6 @@ import type { LucideIcon } from 'lucide-react'
 import { Lock } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-// Peças da página de Configurações, seguindo os componentes do desenho:
-// "Campo de formulário", "Interruptor", "Preferência com interruptor" e
-// "Status de conexão", além do cartão de cada seção.
-
-// ---------- Cartão de uma seção ----------
-
 type PropsDaSecao = {
   Icone: LucideIcon
   corDoIcone: string
@@ -39,8 +33,6 @@ export function SecaoDeConfiguracao({ Icone, corDoIcone, titulo, descricao, stat
   )
 }
 
-// ---------- Status de conexão ----------
-
 const ESTILOS_DO_STATUS = {
   Conectado: 'bg-sucesso-fundo text-sucesso-texto [&>span]:bg-sucesso',
   Atenção: 'bg-[#3a2f20] text-atencao-texto [&>span]:bg-atencao',
@@ -57,8 +49,6 @@ export function StatusDeConexao({ status }: { status: keyof typeof ESTILOS_DO_ST
   )
 }
 
-// ---------- Campo de formulário ----------
-
 type PropsDoCampo = {
   rotulo: string
   ajuda?: string
@@ -66,7 +56,6 @@ type PropsDoCampo = {
   children: ReactNode
 }
 
-// Rótulo + o campo (passado como children) + texto de ajuda ou de erro.
 export function Campo({ rotulo, ajuda, erro, children }: PropsDoCampo) {
   return (
     <label className="flex flex-1 flex-col gap-1.5">
@@ -80,8 +69,6 @@ export function Campo({ rotulo, ajuda, erro, children }: PropsDoCampo) {
 export const CLASSES_DA_ENTRADA =
   'w-full rounded-lg border border-borda bg-campo px-3 py-2.5 text-[13px] outline-none focus:border-primaria disabled:cursor-not-allowed disabled:text-texto-sec'
 
-// Campo protegido: mostra só a versão mascarada de uma credencial, com um
-// cadeado. Não é um <input>: não há nada para digitar nem para copiar.
 export function CampoProtegido({ rotulo, valorMascarado, ajuda }: { rotulo: string; valorMascarado: string; ajuda: string }) {
   return (
     <div className="flex flex-1 flex-col gap-1.5">
@@ -95,12 +82,8 @@ export function CampoProtegido({ rotulo, valorMascarado, ajuda }: { rotulo: stri
   )
 }
 
-// ---------- Interruptor ----------
-
 type PropsDoInterruptor = { ligado: boolean; aoMudar?: (ligado: boolean) => void; rotulo: string; bloqueado?: boolean }
 
-// Botão de liga/desliga. role="switch" diz aos leitores de tela que é um
-// interruptor, e aria-checked diz se está ligado.
 export function Interruptor({ ligado, aoMudar, rotulo, bloqueado = false }: PropsDoInterruptor) {
   return (
     <button
@@ -134,8 +117,6 @@ export function PreferenciaComInterruptor({ titulo, descricao, ligado, aoMudar }
   )
 }
 
-// ---------- Mensagens e botões ----------
-
 const ESTILOS_DA_MENSAGEM = {
   atencao: { caixa: 'border-[#6b5428] bg-[#2b2416]', titulo: 'text-atencao-texto' },
   sucesso: { caixa: 'border-[#1f5a4a] bg-[#12302b]', titulo: 'text-sucesso-texto' },
@@ -165,7 +146,6 @@ const ESTILOS_DO_BOTAO = {
   perigo: 'border border-[#5b2a35] bg-[#1d293b] text-erro-texto',
 }
 
-// Botão que ainda não funciona: mostra a dica (title) de quando chega.
 export function BotaoEmBreve({ texto, dica, tipo = 'secundario' }: PropsDoBotao) {
   return (
     <button
@@ -179,7 +159,6 @@ export function BotaoEmBreve({ texto, dica, tipo = 'secundario' }: PropsDoBotao)
   )
 }
 
-// Botões lado a lado em que só um fica ativo (intervalo, tema...).
 type PropsDasOpcoes = { rotulo: string; opcoes: string[]; valor: string; aoEscolher: (opcao: string) => void }
 
 export function OpcoesSegmentadas({ rotulo, opcoes, valor, aoEscolher }: PropsDasOpcoes) {

@@ -6,7 +6,6 @@ import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* BrowserRouter liga o React Router ao endereço da barra do navegador. */}
     <BrowserRouter>
       <App />
     </BrowserRouter>
