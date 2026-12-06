@@ -108,8 +108,11 @@ Ideias registradas para **depois** que as 8 fases estiverem prontas. Nada disso 
 | Mercado Livre | Ofertas e links de afiliado do Mercado Livre | 💡 Ideia, a pesquisar |
 | Amazon | Ofertas e links de afiliado da Amazon | 💡 Ideia, a pesquisar |
 | AliExpress | Ofertas e links de afiliado do AliExpress | 💡 Ideia, a pesquisar |
+| Métricas de vendas | Vendas, pedidos e comissões geradas pelos links, por plataforma, na tela de Estatísticas (sempre conforme a loja informar) | 💡 Ideia, depois da Fase 5 |
 
 As mesmas regras valem para tudo: aprovação manual no painel, só programas de afiliados e integrações oficiais, e nada de dados inventados. O que precisa ser pesquisado em cada caso está em [`REQUISITOS_DO_SISTEMA.md`](REQUISITOS_DO_SISTEMA.md) (seção 14, "Depois do MVP: planos futuros").
+
+As métricas de vendas são a mesma regra levada a sério: os números vêm dos relatórios oficiais de cada loja, com o atraso e as limitações que ela tiver. O sistema nunca estima nem completa vendas por conta própria.
 
 ## Princípios do projeto
 

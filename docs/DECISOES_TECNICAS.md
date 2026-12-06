@@ -240,3 +240,25 @@ Mercado Livre, Amazon e AliExpress. Foram para o `README.md` (tabela "Planos fut
 
 **Impacto:** nenhum código mudou. A separação entre integrações e regras de negócio, já prevista na arquitetura,
 é o que deve permitir adicionar lojas e canais depois.
+
+---
+
+## 2026-12-06: Métricas de vendas por plataforma como plano futuro (requisitos v1.3)
+
+**Decisão:** registrar como plano para **depois da Fase 5** a exibição de vendas, pedidos e comissões gerados
+pelos links, por plataforma, na página de Estatísticas. Foi para o `README.md` (tabela "Planos futuros") e para a
+seção 14 do `REQUISITOS_DO_SISTEMA.md` (agora versão 1.3).
+
+**Por quê:**
+
+- **Depende de acesso real.** Sem a Open API da Shopee liberada, não há dados de vendas de verdade. Por isso fica
+  depois da Fase 5, e as outras lojas só depois de elas entrarem no sistema.
+- **Valor do produto.** Centralizar os resultados de todas as lojas num painel só é algo que o proprietário vê como
+  diferencial do produto.
+- **Nada de inventar números.** As lojas informam vendas com atraso, mudam valores depois (cancelamentos e
+  devoluções) e nem sempre dizem qual link gerou a venda. Por isso o requisito separa comissão estimada de
+  confirmada, mostra a data da última atualização e só liga venda a publicação quando a loja devolve um
+  identificador.
+- **Formas de obter os dados ainda não confirmadas.** A tabela por loja no requisito diz o caminho provável
+  (API ou importação de relatório), marcado como "a confirmar", em vez de afirmar detalhes de API não testados.
+
