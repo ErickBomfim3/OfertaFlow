@@ -10,7 +10,7 @@ def test_upgrade_head_roda_num_banco_vazio(tmp_path):
 
     command.upgrade(configuracao_do_alembic(url), "head")
 
-    assert {"alembic_version", "products", "offers"} <= set(inspect(create_engine(url)).get_table_names())
+    assert {"alembic_version", "products", "offers", "decisions", "publications", "collection_runs"} <= set(inspect(create_engine(url)).get_table_names())
 
 
 def test_downgrade_desfaz_tudo(tmp_path):
